@@ -1,0 +1,2436 @@
+{
+  "_meta": {
+    "project": "云上3班智能平台",
+    "file": "students.json",
+    "version": "0.1.0",
+    "created_at": "2026-03-27",
+    "updated_at": "2026-03-27",
+    "total_students": 59,
+    "class": "高一（3）班",
+    "school_year": "2025-2026",
+    "data_sources": [
+      "高一3班 常规小组 积分表.xlsx → 小组归属",
+      "6人小组 座次表.xlsx → 座位信息",
+      "3班书箱贴信息统计-勘误.xlsx → 人生格言/理想大学"
+    ],
+    "field_schema": {
+      "id": "学生唯一ID，格式 S001~S059，与积分表顺序对应",
+      "seat.row": "排号，1=最靠近讲台，8=最远离讲台",
+      "seat.col": "列号，1=最左，8=最右（教师视角）",
+      "scores[]": "{exam_name:str, exam_type:月考|期末|期中, exam_date:YYYY-MM-DD, total_score:float, subjects:{语文:float,...}, class_rank:int, school_rank:int}",
+      "points.details[]": "{date:YYYY-MM-DD, category:早自习|早出操|卫生|数学课堂|..., item:str, delta:float, cumulative:float, note:str}",
+      "contact": "联系方式，后续手动填入",
+      "profile": "个人档案，后续手动填入",
+      "transfer_in": "新转入标记（邹尚书=true）"
+    }
+  },
+  "groups": [
+    {
+      "id": 1,
+      "name": "昭义组",
+      "size": 6
+    },
+    {
+      "id": 2,
+      "name": "第一主族",
+      "size": 6
+    },
+    {
+      "id": 3,
+      "name": "晓组",
+      "size": 8
+    },
+    {
+      "id": 4,
+      "name": "小蓝组",
+      "size": 6
+    },
+    {
+      "id": 5,
+      "name": "爱问问题组",
+      "size": 6
+    },
+    {
+      "id": 6,
+      "name": "人民当家作组",
+      "size": 6
+    },
+    {
+      "id": 7,
+      "name": "雷霆看海",
+      "size": 6
+    },
+    {
+      "id": 8,
+      "name": "吴彦组",
+      "size": 7
+    },
+    {
+      "id": 9,
+      "name": "史莱克八怪",
+      "size": 8
+    }
+  ],
+  "students": [
+    {
+      "id": "S001",
+      "name": "徐可名",
+      "group": "昭义组",
+      "group_order": 1,
+      "seat": {
+        "row": 1,
+        "col": 3,
+        "description": "第1排第3列"
+      },
+      "motto": "不积跬步，无以至千里，不积小流，无以成江海。",
+      "dream_university": "同济大学/中央美院",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 7,
+        "exam_seat": 10,
+        "exam_code": "0710",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S002",
+      "name": "潘一凡",
+      "group": "昭义组",
+      "group_order": 1,
+      "seat": {
+        "row": 1,
+        "col": 4,
+        "description": "第1排第4列"
+      },
+      "motto": "赢万难，迎万难。",
+      "dream_university": "扬州大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 19,
+        "exam_seat": 4,
+        "exam_code": "1904",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S003",
+      "name": "宋俞洁",
+      "group": "昭义组",
+      "group_order": 1,
+      "seat": {
+        "row": 2,
+        "col": 3,
+        "description": "第2排第3列"
+      },
+      "motto": "惟其艰难，才更显勇毅；惟其笃行，才弥足珍贵。",
+      "dream_university": "苏州大学 临床医学/中医",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 15,
+        "exam_seat": 33,
+        "exam_code": "1533",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S004",
+      "name": "李妍",
+      "group": "昭义组",
+      "group_order": 1,
+      "seat": {
+        "row": 2,
+        "col": 4,
+        "description": "第2排第4列"
+      },
+      "motto": "风吹过的地方，心向往之；因为心之所向，所以勇敢追寻",
+      "dream_university": "中国矿业大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 25,
+        "exam_seat": 19,
+        "exam_code": "2519",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S005",
+      "name": "邱欣妍",
+      "group": "昭义组",
+      "group_order": 1,
+      "seat": {
+        "row": 3,
+        "col": 3,
+        "description": "第3排第3列"
+      },
+      "motto": "道阻且长，行则将至。",
+      "dream_university": "江南大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 16,
+        "exam_seat": 30,
+        "exam_code": "1630",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S006",
+      "name": "王若溪",
+      "group": "昭义组",
+      "group_order": 1,
+      "seat": {
+        "row": 3,
+        "col": 4,
+        "description": "第3排第4列"
+      },
+      "motto": "衣带渐宽终不悔，为伊消得人憔悴。",
+      "dream_university": "武汉大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 9,
+        "exam_seat": 39,
+        "exam_code": "0939",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S007",
+      "name": "尹天时",
+      "group": "人民当家作组",
+      "group_order": 6,
+      "seat": {
+        "row": 4,
+        "col": 8,
+        "description": "第4排第8列"
+      },
+      "motto": "身似枯骨意难倒，心藏不死凤凰鸟。",
+      "dream_university": "苏州大学/南京工业大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 6,
+        "exam_seat": 2,
+        "exam_code": "0602",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S008",
+      "name": "陈星辰",
+      "group": "人民当家作组",
+      "group_order": 6,
+      "seat": {
+        "row": 4,
+        "col": 7,
+        "description": "第4排第7列"
+      },
+      "motto": "人生如梦，要有格调",
+      "dream_university": "哈尔滨工业大学 理工科",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 29,
+        "exam_seat": 34,
+        "exam_code": "2934",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S009",
+      "name": "王继彬",
+      "group": "人民当家作组",
+      "group_order": 6,
+      "seat": {
+        "row": 5,
+        "col": 7,
+        "description": "第5排第7列"
+      },
+      "motto": "一万年太久，只争朝夕。",
+      "dream_university": "苏州大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 10,
+        "exam_seat": 13,
+        "exam_code": "1013",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S010",
+      "name": "董家宇",
+      "group": "人民当家作组",
+      "group_order": 6,
+      "seat": {
+        "row": 5,
+        "col": 8,
+        "description": "第5排第8列"
+      },
+      "motto": "宁如飞萤扑火，不做樗木长春。",
+      "dream_university": "苏州大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 28,
+        "exam_seat": 35,
+        "exam_code": "2835",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S011",
+      "name": "梁雨轩",
+      "group": "人民当家作组",
+      "group_order": 6,
+      "seat": {
+        "row": 6,
+        "col": 7,
+        "description": "第6排第7列"
+      },
+      "motto": "试一试吧，万一能成呢。",
+      "dream_university": "中国矿业大学 矿业",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 20,
+        "exam_seat": 42,
+        "exam_code": "2042",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S012",
+      "name": "张峻鸣",
+      "group": "人民当家作组",
+      "group_order": 6,
+      "seat": {
+        "row": 6,
+        "col": 8,
+        "description": "第6排第8列"
+      },
+      "motto": "少年应有鸿鹄志，当骑骏马踏平川。",
+      "dream_university": "苏州大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 5,
+        "exam_seat": 12,
+        "exam_code": "0512",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S013",
+      "name": "王博琳",
+      "group": "雷霆看海",
+      "group_order": 7,
+      "seat": {
+        "row": 5,
+        "col": 1,
+        "description": "第5排第1列"
+      },
+      "motto": "我不停奔跑，只为追赶当年被寄予厚望的自己。",
+      "dream_university": "哈尔滨工业大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 10,
+        "exam_seat": 24,
+        "exam_code": "1024",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S014",
+      "name": "房想",
+      "group": "雷霆看海",
+      "group_order": 7,
+      "seat": {
+        "row": 6,
+        "col": 2,
+        "description": "第6排第2列"
+      },
+      "motto": "只要用心，只要坚持，就能实现理想。",
+      "dream_university": "中国矿业大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 28,
+        "exam_seat": 21,
+        "exam_code": "2821",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S015",
+      "name": "单凯文",
+      "group": "雷霆看海",
+      "group_order": 7,
+      "seat": {
+        "row": 6,
+        "col": 1,
+        "description": "第6排第1列"
+      },
+      "motto": "尝试着改变，你或许就变得不一样。",
+      "dream_university": "南京医科大学 麻醉",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 29,
+        "exam_seat": 1,
+        "exam_code": "2901",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S016",
+      "name": "姚俊屹",
+      "group": "雷霆看海",
+      "group_order": 7,
+      "seat": {
+        "row": 7,
+        "col": 2,
+        "description": "第7排第2列"
+      },
+      "motto": "时光顺流而下，生活逆水行舟。",
+      "dream_university": "徐州医科大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 6,
+        "exam_seat": 12,
+        "exam_code": "0612",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S017",
+      "name": "孙仲",
+      "group": "雷霆看海",
+      "group_order": 7,
+      "seat": {
+        "row": 7,
+        "col": 1,
+        "description": "第7排第1列"
+      },
+      "motto": "既然选择了追逐地平线，那么留给世界的就只有背影",
+      "dream_university": "南京师范大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 15,
+        "exam_seat": 13,
+        "exam_code": "1513",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S018",
+      "name": "赵展鹏",
+      "group": "雷霆看海",
+      "group_order": 7,
+      "seat": {
+        "row": 5,
+        "col": 2,
+        "description": "第5排第2列"
+      },
+      "motto": "路漫漫而修远兮，吾将上下而求索。",
+      "dream_university": "哈尔滨工业大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 3,
+        "exam_seat": 38,
+        "exam_code": "0338",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S019",
+      "name": "贾蕊菡",
+      "group": "第一主族",
+      "group_order": 2,
+      "seat": {
+        "row": 2,
+        "col": 7,
+        "description": "第2排第7列"
+      },
+      "motto": "料是青山略输我峥嵘。",
+      "dream_university": "苏州大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 26,
+        "exam_seat": 28,
+        "exam_code": "2628",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S020",
+      "name": "李珈慧",
+      "group": "第一主族",
+      "group_order": 2,
+      "seat": {
+        "row": 2,
+        "col": 8,
+        "description": "第2排第8列"
+      },
+      "motto": "我喻我以长青，我拥此春侍亭亭。",
+      "dream_university": "苏州大学 临床医学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 26,
+        "exam_seat": 12,
+        "exam_code": "2612",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S021",
+      "name": "朱佳鑫",
+      "group": "第一主族",
+      "group_order": 2,
+      "seat": {
+        "row": 1,
+        "col": 8,
+        "description": "第1排第8列"
+      },
+      "motto": "纵有疾风起，人生不言弃。",
+      "dream_university": "山西理工大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 3,
+        "exam_seat": 5,
+        "exam_code": "0305",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S022",
+      "name": "孙欢喜",
+      "group": "第一主族",
+      "group_order": 2,
+      "seat": {
+        "row": 1,
+        "col": 7,
+        "description": "第1排第7列"
+      },
+      "motto": "当你的才华撑不起你的野心时，应该静下心去学习",
+      "dream_university": "徐州医科大学 麻醉",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 15,
+        "exam_seat": 30,
+        "exam_code": "1530",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S023",
+      "name": "邱子豪",
+      "group": "第一主族",
+      "group_order": 2,
+      "seat": {
+        "row": 3,
+        "col": 8,
+        "description": "第3排第8列"
+      },
+      "motto": "没有不请自来的幸运，只有有备而来的惊艳。",
+      "dream_university": "苏州医科大学 麻醉",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 16,
+        "exam_seat": 26,
+        "exam_code": "1626",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S024",
+      "name": "李奇浓",
+      "group": "第一主族",
+      "group_order": 2,
+      "seat": {
+        "row": 3,
+        "col": 7,
+        "description": "第3排第7列"
+      },
+      "motto": "海阔凭鱼跃，天高任鸟飞。",
+      "dream_university": "南京理工大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 25,
+        "exam_seat": 34,
+        "exam_code": "2534",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S025",
+      "name": "顾灿",
+      "group": "爱问问题组",
+      "group_order": 5,
+      "seat": {
+        "row": 4,
+        "col": 3,
+        "description": "第4排第3列"
+      },
+      "motto": "成功固然可喜，失败也并不可悲。",
+      "dream_university": "苏州大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 28,
+        "exam_seat": 1,
+        "exam_code": "2801",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S026",
+      "name": "闫玥玥",
+      "group": "爱问问题组",
+      "group_order": 5,
+      "seat": {
+        "row": 4,
+        "col": 4,
+        "description": "第4排第4列"
+      },
+      "motto": "路漫漫其修远兮，吾将上下而求索。",
+      "dream_university": "南京医科大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 6,
+        "exam_seat": 32,
+        "exam_code": "0632",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S027",
+      "name": "王艺博",
+      "group": "爱问问题组",
+      "group_order": 5,
+      "seat": {
+        "row": 5,
+        "col": 3,
+        "description": "第5排第3列"
+      },
+      "motto": "所有的一鸣惊人，其实都是厚积薄发。",
+      "dream_university": "南京邮电大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 9,
+        "exam_seat": 23,
+        "exam_code": "0923",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S028",
+      "name": "骆宇航",
+      "group": "爱问问题组",
+      "group_order": 5,
+      "seat": {
+        "row": 5,
+        "col": 4,
+        "description": "第5排第4列"
+      },
+      "motto": "每个不曾起舞的日子，都是对生命的辜负。",
+      "dream_university": "徐州医科大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 19,
+        "exam_seat": 23,
+        "exam_code": "1923",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S029",
+      "name": "孙嘉浩",
+      "group": "爱问问题组",
+      "group_order": 5,
+      "seat": {
+        "row": 6,
+        "col": 4,
+        "description": "第6排第4列"
+      },
+      "motto": "人类的赞歌就是勇气的赞歌。",
+      "dream_university": "中国矿业大学 数学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 15,
+        "exam_seat": 29,
+        "exam_code": "1529",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S030",
+      "name": "吴雷",
+      "group": "爱问问题组",
+      "group_order": 5,
+      "seat": {
+        "row": 6,
+        "col": 3,
+        "description": "第6排第3列"
+      },
+      "motto": "不弃微末，久久为功。",
+      "dream_university": "南京林业大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 8,
+        "exam_seat": 11,
+        "exam_code": "0811",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S031",
+      "name": "乔悦欣",
+      "group": "小蓝组",
+      "group_order": 4,
+      "seat": {
+        "row": 1,
+        "col": 5,
+        "description": "第1排第5列"
+      },
+      "motto": "野火烧不尽，春风吹又生。",
+      "dream_university": "哈尔滨工业大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 16,
+        "exam_seat": 32,
+        "exam_code": "1632",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S032",
+      "name": "王子蔚",
+      "group": "小蓝组",
+      "group_order": 4,
+      "seat": {
+        "row": 1,
+        "col": 6,
+        "description": "第1排第6列"
+      },
+      "motto": "也许生活没法选择，但我们可以选择思考。",
+      "dream_university": "中山大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 9,
+        "exam_seat": 1,
+        "exam_code": "0901",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S033",
+      "name": "姚雨函",
+      "group": "小蓝组",
+      "group_order": 4,
+      "seat": {
+        "row": 2,
+        "col": 5,
+        "description": "第2排第5列"
+      },
+      "motto": "道虽迩，不行不至；事虽小，不为不成。",
+      "dream_university": "苏州科技大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 6,
+        "exam_seat": 9,
+        "exam_code": "0609",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S034",
+      "name": "张筱瑜",
+      "group": "小蓝组",
+      "group_order": 4,
+      "seat": {
+        "row": 2,
+        "col": 6,
+        "description": "第2排第6列"
+      },
+      "motto": "目不能两视而明，耳不能两听而聪。",
+      "dream_university": "苏州科技大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 4,
+        "exam_seat": 32,
+        "exam_code": "0432",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S035",
+      "name": "邱滢然",
+      "group": "小蓝组",
+      "group_order": 4,
+      "seat": {
+        "row": 3,
+        "col": 5,
+        "description": "第3排第5列"
+      },
+      "motto": "未来不足惧，过往不须泣。",
+      "dream_university": "苏州大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 16,
+        "exam_seat": 29,
+        "exam_code": "1629",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S036",
+      "name": "张艺之",
+      "group": "小蓝组",
+      "group_order": 4,
+      "seat": {
+        "row": 3,
+        "col": 6,
+        "description": "第3排第6列"
+      },
+      "motto": "纵有疾风起，人生不言弃。",
+      "dream_university": "苏州大学 新媒体",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 4,
+        "exam_seat": 22,
+        "exam_code": "0422",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S037",
+      "name": "李欣慧",
+      "group": "吴彦组",
+      "group_order": 8,
+      "seat": {
+        "row": 4,
+        "col": 5,
+        "description": "第4排第5列"
+      },
+      "motto": "沉舟侧畔千帆过，病树前头万木春。",
+      "dream_university": "苏州大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 25,
+        "exam_seat": 25,
+        "exam_code": "2525",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S038",
+      "name": "张铭芮",
+      "group": "吴彦组",
+      "group_order": 8,
+      "seat": {
+        "row": 4,
+        "col": 6,
+        "description": "第4排第6列"
+      },
+      "motto": "平和 勇敢 不悲伤",
+      "dream_university": "南京理工大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 5,
+        "exam_seat": 3,
+        "exam_code": "0503",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S039",
+      "name": "张国豪",
+      "group": "吴彦组",
+      "group_order": 8,
+      "seat": {
+        "row": 5,
+        "col": 6,
+        "description": "第5排第6列"
+      },
+      "motto": "成功的秘诀，不是做你所喜欢的事，而是喜欢你所做的事",
+      "dream_university": "徐州医科大学 临床医学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 5,
+        "exam_seat": 22,
+        "exam_code": "0522",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S040",
+      "name": "沙子钰",
+      "group": "吴彦组",
+      "group_order": 8,
+      "seat": {
+        "row": 5,
+        "col": 5,
+        "description": "第5排第5列"
+      },
+      "motto": "大事难事看担当，逆境顺境看胸襟，是喜是悲看涵养，有舍有得看智慧，是成是败看坚持",
+      "dream_university": "苏州大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 16,
+        "exam_seat": 17,
+        "exam_code": "1617",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S041",
+      "name": "邹尚书",
+      "group": "吴彦组",
+      "group_order": 8,
+      "seat": {
+        "row": 7,
+        "col": 7,
+        "description": "第7排第7列"
+      },
+      "motto": null,
+      "dream_university": null,
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": true,
+      "data_notes": "新转入学生，转入前历史成绩数据缺失",
+      "exam": {
+        "exam_room": 33,
+        "exam_seat": 40,
+        "exam_code": "3340",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S042",
+      "name": "陈泰然",
+      "group": "吴彦组",
+      "group_order": 8,
+      "seat": {
+        "row": 6,
+        "col": 6,
+        "description": "第6排第6列"
+      },
+      "motto": "少年没有乌托邦，心有远方自明朗。",
+      "dream_university": "中国矿业大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 33,
+        "exam_seat": 3,
+        "exam_code": "3303",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S043",
+      "name": "赵伟",
+      "group": "吴彦组",
+      "group_order": 8,
+      "seat": {
+        "row": 6,
+        "col": 5,
+        "description": "第6排第5列"
+      },
+      "motto": "竹杖芒鞋轻胜马，谁怕？一蓑烟雨任平生。",
+      "dream_university": "上海大学 计算机",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 4,
+        "exam_seat": 5,
+        "exam_code": "0405",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S044",
+      "name": "刘子豪",
+      "group": "晓组",
+      "group_order": 3,
+      "seat": {
+        "row": 1,
+        "col": 2,
+        "description": "第1排第2列"
+      },
+      "motto": "追随兴趣，追逐理想。",
+      "dream_university": "南京大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 19,
+        "exam_seat": 39,
+        "exam_code": "1939",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S045",
+      "name": "王硕",
+      "group": "晓组",
+      "group_order": 3,
+      "seat": {
+        "row": 1,
+        "col": 1,
+        "description": "第1排第1列"
+      },
+      "motto": "走自己的路，让别人说去。",
+      "dream_university": "中国矿业大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 9,
+        "exam_seat": 35,
+        "exam_code": "0935",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S046",
+      "name": "武肖",
+      "group": "晓组",
+      "group_order": 3,
+      "seat": {
+        "row": 2,
+        "col": 1,
+        "description": "第2排第1列"
+      },
+      "motto": "世界上最美妙的莫过于此，在不谙世事的年纪对生活的全部期待就是绚烂的理想本身",
+      "dream_university": "南通大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 7,
+        "exam_seat": 35,
+        "exam_code": "0735",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S047",
+      "name": "朱雨彤",
+      "group": "晓组",
+      "group_order": 3,
+      "seat": {
+        "row": 2,
+        "col": 2,
+        "description": "第2排第2列"
+      },
+      "motto": "通往荣誉的路上并不铺满鲜花。",
+      "dream_university": "南京大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 1,
+        "exam_seat": 17,
+        "exam_code": "0117",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S048",
+      "name": "王梓萱",
+      "group": "晓组",
+      "group_order": 3,
+      "seat": {
+        "row": 3,
+        "col": 1,
+        "description": "第3排第1列"
+      },
+      "motto": "成事不说，遂事不谏，既往不咎。",
+      "dream_university": "重庆大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 8,
+        "exam_seat": 38,
+        "exam_code": "0838",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S049",
+      "name": "徐凡凡",
+      "group": "晓组",
+      "group_order": 3,
+      "seat": {
+        "row": 4,
+        "col": 1,
+        "description": "第4排第1列"
+      },
+      "motto": "只要坚持就有可能。",
+      "dream_university": "复旦大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 7,
+        "exam_seat": 14,
+        "exam_code": "0714",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S050",
+      "name": "张可欣",
+      "group": "晓组",
+      "group_order": 3,
+      "seat": {
+        "row": 4,
+        "col": 2,
+        "description": "第4排第2列"
+      },
+      "motto": "苦海无涯乐作舟。",
+      "dream_university": "南京大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 5,
+        "exam_seat": 8,
+        "exam_code": "0508",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S051",
+      "name": "吴浩然",
+      "group": "晓组",
+      "group_order": 3,
+      "seat": {
+        "row": 3,
+        "col": 2,
+        "description": "第3排第2列"
+      },
+      "motto": "今日长缨在手，何时缚住苍龙？",
+      "dream_university": "哈尔滨工业大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 8,
+        "exam_seat": 13,
+        "exam_code": "0813",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S052",
+      "name": "王俊杰",
+      "group": "史莱克八怪",
+      "group_order": 9,
+      "seat": {
+        "row": 7,
+        "col": 6,
+        "description": "第7排第6列"
+      },
+      "motto": "我所知晓的仅是我的无知。",
+      "dream_university": "江苏科技大学 船舶与海洋工程",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 10,
+        "exam_seat": 5,
+        "exam_code": "1005",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S053",
+      "name": "李函霖",
+      "group": "史莱克八怪",
+      "group_order": 9,
+      "seat": {
+        "row": 7,
+        "col": 3,
+        "description": "第7排第3列"
+      },
+      "motto": "没有不可能",
+      "dream_university": "中国矿业大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 26,
+        "exam_seat": 15,
+        "exam_code": "2615",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S054",
+      "name": "袁胤峰",
+      "group": "史莱克八怪",
+      "group_order": 9,
+      "seat": {
+        "row": 7,
+        "col": 4,
+        "description": "第7排第4列"
+      },
+      "motto": "证明自己比别人聪明的举动，就已证明自己比别人笨了。",
+      "dream_university": "南京警官学院",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 5,
+        "exam_seat": 33,
+        "exam_code": "0533",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S055",
+      "name": "孟虎",
+      "group": "史莱克八怪",
+      "group_order": 9,
+      "seat": {
+        "row": 7,
+        "col": 5,
+        "description": "第7排第5列"
+      },
+      "motto": "愿此行，终达群星。",
+      "dream_university": "南京大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 19,
+        "exam_seat": 10,
+        "exam_code": "1910",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S056",
+      "name": "戴宇腾",
+      "group": "史莱克八怪",
+      "group_order": 9,
+      "seat": {
+        "row": 8,
+        "col": 4,
+        "description": "第8排第4列"
+      },
+      "motto": "徐徐图之",
+      "dream_university": "中国矿业大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 29,
+        "exam_seat": 2,
+        "exam_code": "2902",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S057",
+      "name": "刘子航",
+      "group": "史莱克八怪",
+      "group_order": 9,
+      "seat": {
+        "row": 8,
+        "col": 3,
+        "description": "第8排第3列"
+      },
+      "motto": "觉得坚持累的时，想想身后支持我的人，身边陪伴我的人，心中那个指引我的人，就会更加坚定对未来美好生活的信念。",
+      "dream_university": "江苏大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 19,
+        "exam_seat": 40,
+        "exam_code": "1940",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S058",
+      "name": "刘一辰",
+      "group": "史莱克八怪",
+      "group_order": 9,
+      "seat": {
+        "row": 8,
+        "col": 5,
+        "description": "第8排第5列"
+      },
+      "motto": "我们没有改变不了的未来，只有不能改变的过去。",
+      "dream_university": "江苏师范大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 20,
+        "exam_seat": 10,
+        "exam_code": "2010",
+        "subject_category": "物化生"
+      }
+    },
+    {
+      "id": "S059",
+      "name": "鲁峻旺",
+      "group": "史莱克八怪",
+      "group_order": 9,
+      "seat": {
+        "row": 8,
+        "col": 6,
+        "description": "第8排第6列"
+      },
+      "motto": "努力的意义是当所有美好的事情奔我而来时，我能够坦然张开双臂拥抱他并且觉得我值得。",
+      "dream_university": "扬州大学",
+      "contact": {
+        "student_phone": null,
+        "parent_phone": null,
+        "wechat": null,
+        "parent_wechat": null
+      },
+      "profile": {
+        "gender": null,
+        "birthday": null,
+        "hometown": null,
+        "address": null,
+        "student_id": null,
+        "notes": null
+      },
+      "scores": [],
+      "points": {
+        "total": null,
+        "details": []
+      },
+      "transfer_in": false,
+      "data_notes": null,
+      "exam": {
+        "exam_room": 19,
+        "exam_seat": 30,
+        "exam_code": "1930",
+        "subject_category": "物化生"
+      }
+    }
+  ]
+}

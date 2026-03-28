@@ -1,0 +1,88 @@
+# =========================
+# Claw工作站 Git Scope
+# =========================
+# 目标：
+# 1. 只纳入“云上3班智能平台”相关资产
+# 2. 排除个人教学资料、临时文件、编辑器缓存和生成物
+# 3. 为后续首个基线提交与工作树拆分建立清晰边界
+
+
+# =========================
+# General temp / editor / system
+# =========================
+**/.DS_Store
+**/Thumbs.db
+**/Desktop.ini
+**/~$*
+**/*.tmp
+**/*.temp
+**/*.bak
+**/*.swp
+**/*.swo
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/node_modules/
+**/.venv/
+**/venv/
+**/.idea/
+**/.vscode/
+
+
+# =========================
+# Ignore everything at repo root by default
+# Then explicitly allow project assets
+# =========================
+/*
+!/.gitignore
+
+
+# =========================
+# Keep main project directory
+# =========================
+!/云上3班智能平台/
+!/云上3班智能平台/**
+
+
+# =========================
+# Keep root-level project data directory for now
+# Note: 这是当前过渡期保留，后续收敛权威数据源后可再调整
+# =========================
+!/data/
+!/data/**
+
+
+# =========================
+# Keep root-level source assets that are directly related to the project
+# =========================
+!/3班书箱贴信息统计-勘误.xlsx
+!/6人小组 座次表.xlsx
+!/常态化积分管理细则.docx
+!/常规管理问卷调查表(3).doc
+!/积分管理.docx
+!/需求文档_2026-03-27.md
+!/项目文档_2026-03-27.md
+!/云上3班智能平台_规划看板.html
+!/云上3班智能平台_项目规划_2026-03-27.md
+!/高一3班 12月考.xlsx
+!/高一3班 常规小组 积分表.xlsx
+!/高一3班 月考考场座位号(1).xlsx
+!/高一3班 期中学情.xls
+!/高一3班 期末学情生态报告.html
+!/高一3班 期末成绩.xlsx
+!/高一3班点将台.html
+
+
+# =========================
+# Explicitly ignore non-project / personal / generated root assets
+# These are already covered by /*, but kept here as documentation
+# =========================
+/.workbuddy/
+/教研工作/
+/个人课表2026春.xlsx
+/班级卫生值日表1.xls
+/云上3班智能平台.zip
+/云上3班教师看板.html
+

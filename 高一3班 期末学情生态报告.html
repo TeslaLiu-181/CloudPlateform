@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高一（3）班 期末学情生态报告</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --primary: #1a2952;
+    --accent: #e85d26;
+    --accent2: #2d9cdb;
+    --success: #27ae60;
+    --warning: #f39c12;
+    --danger: #e74c3c;
+    --bg: #f4f6fb;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-muted: #6b7280;
+    --border: #e5e9f0;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ===== HEADER ===== */
+  .report-header {
+    background: linear-gradient(135deg, #1a2952 0%, #0d1f4a 50%, #162344 100%);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .report-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(232,93,38,0.12);
+  }
+  .report-header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(45,156,219,0.1);
+  }
+  .header-content {
+    position: relative;
+    z-index: 1;
+    padding: 48px 60px 40px;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(232,93,38,0.9);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .header-title {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .header-subtitle {
+    font-size: 16px;
+    opacity: 0.75;
+    margin-bottom: 28px;
+  }
+  .header-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    opacity: 0.85;
+  }
+  .meta-icon { font-size: 16px; }
+  .header-stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-top: 0;
+  }
+  .hstat {
+    padding: 24px 28px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+  }
+  .hstat:last-child { border-right: none; }
+  .hstat-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: #fff;
+    display: block;
+    line-height: 1;
+  }
+  .hstat-value.accent { color: #f5a623; }
+  .hstat-value.green { color: #5ddf8a; }
+  .hstat-value.blue { color: #5bc8f5; }
+  .hstat-label {
+    font-size: 12px;
+    opacity: 0.6;
+    margin-top: 6px;
+    display: block;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== LAYOUT ===== */
+  .report-body { padding: 36px 60px; max-width: 1400px; margin: 0 auto; }
+  @media (max-width: 900px) {
+    .header-content { padding: 32px 24px 24px; }
+    .header-stats { grid-template-columns: repeat(3,1fr); }
+    .report-body { padding: 20px 16px; }
+  }
+
+  /* ===== SECTION ===== */
+  .section { margin-bottom: 40px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .icon-blue { background: #e8f4fd; color: #2d9cdb; }
+  .icon-orange { background: #fff0e8; color: #e85d26; }
+  .icon-green { background: #e8f8f1; color: #27ae60; }
+  .icon-purple { background: #f3e8ff; color: #8b5cf6; }
+  .icon-red { background: #fde8e8; color: #e74c3c; }
+  .icon-yellow { background: #fffbe8; color: #f39c12; }
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .section-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .section-num {
+    margin-left: auto;
+    background: var(--primary);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+  }
+
+  /* ===== CARD ===== */
+  .card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .card-body { padding: 20px 24px; }
+
+  /* ===== GRID ===== */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+  @media (max-width: 1100px) {
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .grid-4 { grid-template-columns: repeat(2,1fr); }
+  }
+  @media (max-width: 700px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  /* ===== GROUP RANK CARD ===== */
+  .group-rank-list { display: flex; flex-direction: column; gap: 10px; }
+  .group-rank-item {
+    display: grid;
+    grid-template-columns: 32px 1fr auto auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--bg);
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+  .group-rank-item:hover { border-color: var(--accent2); background: #f0f7ff; }
+  .group-rank-item.rank-1 { background: linear-gradient(90deg, #fff8e6, #fffcf0); border-color: #f5a623; }
+  .group-rank-item.rank-2 { background: linear-gradient(90deg, #f5f5f5, #fafafa); border-color: #bbb; }
+  .group-rank-item.rank-3 { background: linear-gradient(90deg, #fff2ec, #fffaf7); border-color: #cd7f32; }
+  .rank-badge {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .rank-1-badge { background: #f5a623; color: white; }
+  .rank-2-badge { background: #aaa; color: white; }
+  .rank-3-badge { background: #cd7f32; color: white; }
+  .rank-n-badge { background: var(--border); color: var(--text-muted); }
+  .group-name { font-weight: 700; font-size: 15px; }
+  .group-score {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .group-change-pos { color: var(--success); font-weight: 700; font-size: 13px; }
+  .group-change-neg { color: var(--danger); font-weight: 700; font-size: 13px; }
+  .group-change-neu { color: var(--text-muted); font-weight: 700; font-size: 13px; }
+  .group-risk-badge {
+    font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 10px;
+  }
+  .risk-high { background: #fde8e8; color: var(--danger); }
+  .risk-mid { background: #fff3e0; color: var(--warning); }
+  .risk-low { background: #e8f8f1; color: var(--success); }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar-wrap {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .progress-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.8s ease;
+  }
+
+  /* ===== MILESTONE ===== */
+  .milestone-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 700px) { .milestone-grid { grid-template-columns: 1fr; } }
+  .milestone-card {
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .milestone-achieved { background: linear-gradient(135deg, #e8f8f1, #d4f5e4); border: 1px solid #27ae60; }
+  .milestone-near { background: linear-gradient(135deg, #fff8e6, #fff3cc); border: 1px solid #f39c12; }
+  .milestone-pending { background: linear-gradient(135deg, #f4f6fb, #edf0f7); border: 1px solid var(--border); }
+  .milestone-icon { font-size: 28px; margin-bottom: 8px; }
+  .milestone-label { font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+  .milestone-value { font-size: 22px; font-weight: 800; }
+  .milestone-desc { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+  .milestone-status {
+    display: inline-block;
+    font-size: 10px; font-weight: 700;
+    padding: 2px 8px; border-radius: 10px;
+    margin-top: 8px;
+  }
+  .status-achieved { background: #27ae60; color: white; }
+  .status-near { background: #f39c12; color: white; }
+  .status-pending { background: #bbb; color: white; }
+
+  /* ===== TABLE ===== */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table thead tr { background: var(--primary); color: white; }
+  .data-table thead th {
+    padding: 11px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  .data-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  .data-table tbody tr:hover { background: #f8f9ff; }
+  .data-table tbody tr:last-child { border-bottom: none; }
+  .data-table tbody td { padding: 10px 14px; }
+  .td-rank { font-weight: 800; color: var(--text-muted); font-size: 12px; }
+  .td-name { font-weight: 700; }
+  .td-score { font-weight: 700; color: var(--primary); }
+  .td-pos { color: var(--success); font-weight: 700; }
+  .td-neg { color: var(--danger); font-weight: 700; }
+  .td-neutral { color: var(--text-muted); }
+  .tag {
+    display: inline-block;
+    font-size: 10px; font-weight: 700;
+    padding: 2px 7px; border-radius: 8px;
+  }
+  .tag-blue { background: #e8f4fd; color: #2d9cdb; }
+  .tag-green { background: #e8f8f1; color: #27ae60; }
+  .tag-orange { background: #fff0e8; color: #e85d26; }
+  .tag-red { background: #fde8e8; color: #e74c3c; }
+  .tag-purple { background: #f3e8ff; color: #8b5cf6; }
+
+  /* ===== SUBJECT CARDS ===== */
+  .subject-leader-card {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .slc-header {
+    padding: 14px 18px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .slc-subject { font-size: 16px; font-weight: 800; }
+  .slc-avg { font-size: 12px; opacity: 0.85; }
+  .slc-body { background: white; padding: 12px 0; }
+  .slc-row {
+    display: flex;
+    align-items: center;
+    padding: 8px 18px;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .slc-row:last-child { border-bottom: none; }
+  .slc-rank-num { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex-shrink: 0; }
+  .slc-name { font-weight: 700; flex: 1; font-size: 13px; }
+  .slc-score { font-weight: 800; font-size: 15px; }
+  .slc-meta { font-size: 11px; color: var(--text-muted); }
+
+  /* ===== CHANGE TABLE ===== */
+  .change-section { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  .change-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .change-col {
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .change-up-header { background: #e8f8f1; color: var(--success); }
+  .change-down-header { background: #fde8e8; color: var(--danger); }
+  .change-body { display: grid; grid-template-columns: 1fr 1fr; }
+  .change-side { }
+  .change-row {
+    display: flex;
+    align-items: center;
+    padding: 9px 16px;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .change-row:last-child { border-bottom: none; }
+  .cr-rank { font-size: 11px; color: var(--text-muted); font-weight: 700; min-width: 18px; }
+  .cr-name { font-weight: 700; flex: 1; font-size: 13px; }
+  .cr-before { color: var(--text-muted); font-size: 12px; }
+  .cr-arrow { font-size: 12px; }
+  .cr-after { font-weight: 700; font-size: 13px; }
+  .cr-diff-pos { color: var(--success); font-weight: 800; font-size: 13px; }
+  .cr-diff-neg { color: var(--danger); font-weight: 800; font-size: 13px; }
+
+  /* ===== RISK PANEL ===== */
+  .risk-panel { display: flex; flex-direction: column; gap: 10px; }
+  .risk-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto auto;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    border-left: 4px solid;
+  }
+  .risk-high-item { background: #fff5f5; border-color: var(--danger); }
+  .risk-mid-item { background: #fffbf0; border-color: var(--warning); }
+  .risk-badge-lg {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px; font-weight: 800;
+  }
+  .risk-high-badge { background: var(--danger); color: white; }
+  .risk-mid-badge { background: var(--warning); color: white; }
+  .risk-score { font-size: 22px; font-weight: 800; }
+  .risk-high-score { color: var(--danger); }
+  .risk-mid-score { color: var(--warning); }
+
+  /* ===== SUGGESTION ===== */
+  .suggestion-list { display: flex; flex-direction: column; gap: 14px; }
+  .suggestion-item {
+    display: flex;
+    gap: 16px;
+    padding: 18px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: white;
+    transition: all 0.2s;
+  }
+  .suggestion-item:hover { box-shadow: var(--shadow); border-color: var(--accent2); }
+  .sug-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800;
+    color: white;
+    flex-shrink: 0;
+  }
+  .sug-priority-high { background: var(--danger); }
+  .sug-priority-mid { background: var(--warning); }
+  .sug-priority-low { background: var(--accent2); }
+  .sug-content { flex: 1; }
+  .sug-title { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+  .sug-body { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+  .sug-tags { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+
+  /* ===== CHART CONTAINER ===== */
+  .chart-wrap { position: relative; height: 280px; }
+  .chart-wrap-sm { position: relative; height: 200px; }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 8px 0;
+  }
+
+  /* ===== FOOTER ===== */
+  .report-footer {
+    background: var(--primary);
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    margin-top: 40px;
+  }
+  .report-footer strong { color: rgba(255,255,255,0.8); }
+
+  /* ===== METRIC MINI ===== */
+  .metric-mini {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .metric-mini-value { font-size: 24px; font-weight: 800; color: var(--primary); }
+  .metric-mini-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ===== TABS ===== */
+  .tabs { display: flex; gap: 2px; margin-bottom: 16px; }
+  .tab-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--border);
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+  .tab-btn.active { background: var(--primary); color: white; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ===== SUBJECT SECTION ===== */
+  .subject-grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .subject-grid-6 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .subject-grid-6 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<div class="report-header">
+  <div class="header-content">
+    <div class="header-badge">📊 期末学情生态报告</div>
+    <h1 class="header-title">高一（3）班 学情生态报告</h1>
+    <p class="header-subtitle">基于期末考试成绩 · 含小组生态分析 · 进退步追踪 · 风险预警</p>
+    <div class="header-meta">
+      <span class="meta-item"><span class="meta-icon">📅</span>报告生成：2026年3月26日</span>
+      <span class="meta-item"><span class="meta-icon">🏫</span>参考人数：58人</span>
+      <span class="meta-item"><span class="meta-icon">👥</span>小组数量：9个学习小组</span>
+      <span class="meta-item"><span class="meta-icon">📐</span>考核科目：语文·数学·英语·物理·化学·生物</span>
+    </div>
+  </div>
+  <div class="header-stats">
+    <div class="hstat">
+      <span class="hstat-value">527.9</span>
+      <span class="hstat-label">班级平均总分</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-value accent">#1</span>
+      <span class="hstat-label">年级排名（总分）</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-value green">+45</span>
+      <span class="hstat-label">最大进步名次</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-value blue">9</span>
+      <span class="hstat-label">活跃学习小组</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-value" style="color:#ff6b6b">5</span>
+      <span class="hstat-label">重点关注学生</span>
+    </div>
+  </div>
+</div>
+
+<div class="report-body">
+
+<!-- ==================== SECTION 1: 班级概况仪表板 ==================== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-blue">🏆</div>
+    <div>
+      <div class="section-title">§1 班级概况仪表板</div>
+      <div class="section-desc">总体学情概览 · 各科均分排名 · 里程碑达成状态</div>
+    </div>
+    <div class="section-num">SECTION 01</div>
+  </div>
+
+  <!-- 各科均分 -->
+  <div class="grid-3" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-header"><span class="card-title">📈 各科班级均分</span></div>
+      <div class="card-body">
+        <div class="chart-wrap"><canvas id="subjectAvgChart"></canvas></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">🏅 各科年级排名</span></div>
+      <div class="card-body" style="padding-top:12px">
+        <div id="subjectRankList"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">🎯 里程碑状态</span></div>
+      <div class="card-body">
+        <div class="milestone-grid" id="milestoneGrid" style="grid-template-columns:1fr 1fr; gap:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 小组对比雷达图 -->
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><span class="card-title">📊 小组平均总分排行</span><span style="font-size:11px;color:var(--text-muted)">降序排列</span></div>
+      <div class="card-body">
+        <div class="chart-wrap"><canvas id="groupScoreChart"></canvas></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">📉 小组平均班名进退步</span><span style="font-size:11px;color:var(--text-muted)">正值=进步 负值=退步</span></div>
+      <div class="card-body">
+        <div class="chart-wrap"><canvas id="groupChangeChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 2: 小组生态排名 ==================== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-orange">🌿</div>
+    <div>
+      <div class="section-title">§2 小组生态综合排名</div>
+      <div class="section-desc">小组综合实力 · 进退步趋势 · 风险预警等级</div>
+    </div>
+    <div class="section-num">SECTION 02</div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><span class="card-title">🏆 综合实力排名（按均分）</span></div>
+      <div class="card-body">
+        <div class="group-rank-list" id="groupRankByScore"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">🚀 进退步活力排名（按均变）</span></div>
+      <div class="card-body">
+        <div class="group-rank-list" id="groupRankByChange"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 3: 个人进退步排行 ==================== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-green">🚀</div>
+    <div>
+      <div class="section-title">§3 个人进退步明显学生排行</div>
+      <div class="section-desc">进步之星 · 退步预警 · 班内名次变化幅度</div>
+    </div>
+    <div class="section-num">SECTION 03</div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">⬆️ 进步之星 TOP 10</span>
+        <span class="tag tag-green">正向激励</span>
+      </div>
+      <div class="card-body" style="padding:0">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>排名</th><th>姓名</th><th>小组</th><th>期末总分</th><th>班名变化</th><th>校名变化</th>
+            </tr>
+          </thead>
+          <tbody id="topUpTable"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">⬇️ 重点关注 TOP 10</span>
+        <span class="tag tag-red">需要干预</span>
+      </div>
+      <div class="card-body" style="padding:0">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>排名</th><th>姓名</th><th>小组</th><th>期末总分</th><th>班名变化</th><th>校名变化</th>
+            </tr>
+          </thead>
+          <tbody id="topDownTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 4: 单学科进退步 ==================== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-purple">📚</div>
+    <div>
+      <div class="section-title">§4 单学科进退步明显列表</div>
+      <div class="section-desc">与月考对比 · 各科进步最大/退步最大学生</div>
+    </div>
+    <div class="section-num">SECTION 04</div>
+  </div>
+  <div id="subjectChangeSection"></div>
+</div>
+
+<!-- ==================== SECTION 5: 单科优劣势 ==================== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-yellow">⭐</div>
+    <div>
+      <div class="section-title">§5 单科优劣势明显列表</div>
+      <div class="section-desc">各科顶尖学生与薄弱学生 · 含领军榜单</div>
+    </div>
+    <div class="section-num">SECTION 05</div>
+  </div>
+  <div class="subject-grid-6" id="subjectLeaderSection"></div>
+</div>
+
+<!-- ==================== SECTION 6: 风险预警 ==================== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-red">⚠️</div>
+    <div>
+      <div class="section-title">§6 风险等级预警</div>
+      <div class="section-desc">总分低于480分学生 · 分级预警 · 针对性干预</div>
+    </div>
+    <div class="section-num">SECTION 06</div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">🚨 重点关注名单（总分 &lt; 480）</span>
+      <span id="riskCount" class="tag tag-red"></span>
+    </div>
+    <div class="card-body">
+      <div class="risk-panel" id="riskPanel"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 7: 待改进建议 ==================== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-blue">💡</div>
+    <div>
+      <div class="section-title">§7 待改进建议</div>
+      <div class="section-desc">基于学情分析的针对性改进策略</div>
+    </div>
+    <div class="section-num">SECTION 07</div>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <div class="suggestion-list" id="suggestionList"></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end report-body -->
+
+<div class="report-footer">
+  <strong>高一（3）班 期末学情生态报告</strong> &nbsp;|&nbsp; 数据来源：期末考试成绩统计表 &nbsp;|&nbsp; 生成时间：2026-03-26 &nbsp;|&nbsp; 仅供班主任及任课教师参考使用
+</div>
+
+<script>
+// ==================== DATA ====================
+const data = {
+  subjectAvgs: {语文:105.18, 数学:92.86, 英语:113.45, 物理:69.81, 化学:68.78, 生物:77.78},
+  subjectRanks: {总分:{avg:527.86,rank:1},语文:{avg:105.18,rank:1},数学:{avg:92.86,rank:5},英语:{avg:113.45,rank:2},物理:{avg:69.81,rank:4},化学:{avg:68.78,rank:3},生物:{avg:77.78,rank:3}},
+  groupsByScore: [
+    {name:'吴彦组',avg_score:538.1,avg_bchange:2.7,risk_count:0,count:6,up_count:3,down_count:2},
+    {name:'第一主族',avg_score:531.1,avg_bchange:3.2,risk_count:0,count:6,up_count:4,down_count:2},
+    {name:'人民当家',avg_score:536.2,avg_bchange:4.2,risk_count:0,count:6,up_count:4,down_count:2},
+    {name:'雷霆看海',avg_score:551.7,avg_bchange:12.5,risk_count:0,count:6,up_count:5,down_count:1},
+    {name:'昭义',avg_score:539.1,avg_bchange:2.5,risk_count:0,count:6,up_count:3,down_count:3},
+    {name:'史莱克',avg_score:510.8,avg_bchange:-0.9,risk_count:2,count:8,up_count:3,down_count:4},
+    {name:'爱问问题',avg_score:520.3,avg_bchange:-2.7,risk_count:1,count:6,up_count:2,down_count:4},
+    {name:'小蓝组',avg_score:500.3,avg_bchange:-13.5,risk_count:2,count:6,up_count:0,down_count:6},
+    {name:'晓',avg_score:508.6,avg_bchange:-0.3,risk_count:2,count:8,up_count:3,down_count:4}
+  ],
+  groupsByChange: null,
+  personalUp: [
+    {姓名:'王博琳',组别:'雷霆看海',班变:45,校变:816,总分:570,班名:5},
+    {姓名:'陈星辰',组别:'人民当家',班变:32,校变:624,总分:563.5,班名:9},
+    {姓名:'李奇浓',组别:'第一主族',班变:30,校变:547,总分:548.5,班名:18},
+    {姓名:'赵展鹏',组别:'雷霆看海',班变:27,校变:494,总分:555,班名:14},
+    {姓名:'宋俞洁',组别:'昭义',班变:20,校变:415,总分:566.5,班名:6},
+    {姓名:'孟虎',组别:'史莱克',班变:20,校变:425,总分:571,班名:4},
+    {姓名:'朱雨彤',组别:'晓',班变:16,校变:384,总分:578.5,班名:1},
+    {姓名:'张国豪',组别:'吴彦组',班变:16,校变:335,总分:527,班名:30},
+    {姓名:'吴浩然',组别:'晓',班变:15,校变:378,总分:548,班名:19},
+    {姓名:'梁雨轩',组别:'人民当家',班变:13,校变:334,总分:564.5,班名:8}
+  ],
+  personalDown: [
+    {姓名:'王若溪',组别:'昭义',班变:-34,校变:-491,总分:518,班名:37},
+    {姓名:'张筱瑜',组别:'小蓝组',班变:-33,校变:-376,总分:485,班名:52},
+    {姓名:'徐凡凡',组别:'晓',班变:-24,校变:-218,总分:508,班名:42},
+    {姓名:'李函霖',组别:'史莱克',班变:-25,校变:-262,总分:499,班名:46},
+    {姓名:'张峻鸣',组别:'人民当家',班变:-21,校变:-275,总分:542,班名:24},
+    {姓名:'尹天时',组别:'人民当家',班变:-19,校变:-214,总分:520.5,班名:34},
+    {姓名:'邱滢然',组别:'小蓝组',班变:-19,校变:-244,总分:536,班名:36},
+    {姓名:'孙嘉浩',组别:'爱问问题',班变:-16,校变:-350,总分:552,班名:25},
+    {姓名:'李珈慧',组别:'第一主族',班变:-16,校变:-101,总分:507.5,班名:43},
+    {姓名:'王子蔚',组别:'小蓝组',班变:-14,校变:-119,总分:504.5,班名:44}
+  ],
+  subjectChange: {
+    语文: {
+      up:[{姓名:'梁雨轩',期末:117,月考:100,变化:17},{姓名:'朱雨彤',期末:111.5,月考:96,变化:15.5},{姓名:'孟虎',期末:105.5,月考:92,变化:13.5},{姓名:'王博琳',期末:105,月考:92,变化:13},{姓名:'宋俞洁',期末:115.5,月考:103,变化:12.5}],
+      down:[{姓名:'王若溪',期末:100.5,月考:120,变化:-19.5},{姓名:'孙嘉浩',期末:91,月考:108,变化:-17},{姓名:'邱欣妍',期末:106.5,月考:121,变化:-14.5},{姓名:'张铭芮',期末:91,月考:104,变化:-13},{姓名:'徐凡凡',期末:95,月考:107,变化:-12}]
+    },
+    数学: {
+      up:[{姓名:'王艺博',期末:122.5,月考:95,变化:27.5},{姓名:'孟虎',期末:115,月考:90,变化:25},{姓名:'吴浩然',期末:117.5,月考:93,变化:24.5},{姓名:'陈星辰',期末:115,月考:92,变化:23},{姓名:'朱雨彤',期末:114.5,月考:92,变化:22.5}],
+      down:[{姓名:'孙嘉浩',期末:86,月考:113,变化:-27},{姓名:'张峻鸣',期末:93,月考:116,变化:-23},{姓名:'徐凡凡',期末:79,月考:100,变化:-21},{姓名:'王若溪',期末:87,月考:106,变化:-19},{姓名:'孙欢喜',期末:91,月考:109,变化:-18}]
+    },
+    英语: {
+      up:[{姓名:'王若溪',期末:129.5,月考:110,变化:19.5},{姓名:'房想',期末:115.5,月考:97,变化:18.5},{姓名:'孙欢喜',期末:117.5,月考:100,变化:17.5},{姓名:'陈泰然',期末:126.5,月考:110,变化:16.5},{姓名:'邱子豪',期末:124,月考:108,变化:16}],
+      down:[{姓名:'沙子钰',期末:62.5,月考:92,变化:-29.5},{姓名:'孙嘉浩',期末:87,月考:111,变化:-24},{姓名:'张铭芮',期末:102.5,月考:125,变化:-22.5},{姓名:'邱欣妍',期末:111,月考:132,变化:-21},{姓名:'李函霖',期末:71,月考:91,变化:-20}]
+    },
+    物理: {
+      up:[{姓名:'张峻鸣',期末:87.5,月考:62,变化:25.5},{姓名:'姚俊屹',期末:76,月考:53,变化:23},{姓名:'赵展鹏',期末:80,月考:59,变化:21},{姓名:'王博琳',期末:79,月考:59,变化:20},{姓名:'陈星辰',期末:75,月考:56,变化:19}],
+      down:[{姓名:'王若溪',期末:44,月考:77,变化:-33},{姓名:'邱滢然',期末:76,月考:104,变化:-28},{姓名:'吴雷',期末:50,月考:76,变化:-26},{姓名:'孙嘉浩',期末:71,月考:94,变化:-23},{姓名:'张铭芮',期末:78,月考:100,变化:-22}]
+    },
+    化学: {
+      up:[{姓名:'王博琳',期末:89,月考:58,变化:31},{姓名:'李奇浓',期末:84,月考:57,变化:27},{姓名:'孟虎',期末:75,月考:50,变化:25},{姓名:'赵展鹏',期末:76,月考:53,变化:23},{姓名:'房想',期末:92,月考:70,变化:22}],
+      down:[{姓名:'宋俞洁',期末:60,月考:87,变化:-27},{姓名:'孙欢喜',期末:71,月考:96,变化:-25},{姓名:'沙子钰',期末:56,月考:79,变化:-23},{姓名:'尹天时',期末:80,月考:102,变化:-22},{姓名:'张筱瑜',期末:51,月考:72,变化:-21}]
+    },
+    生物: {
+      up:[{姓名:'邱子豪',期末:96,月考:72,变化:24},{姓名:'张铭芮',期末:83,月考:61,变化:22},{姓名:'陈泰然',期末:90,月考:70,变化:20},{姓名:'王继彬',期末:79,月考:61,变化:18},{姓名:'赵伟',期末:77,月考:60,变化:17}],
+      down:[{姓名:'孟虎',期末:74,月考:90,变化:-16},{姓名:'王博琳',期末:70.5,月考:85,变化:-14.5},{姓名:'张筱瑜',期末:69,月考:82,变化:-13},{姓名:'宋俞洁',期末:77,月考:89,变化:-12},{姓名:'邱欣妍',期末:82,月考:93,变化:-11}]
+    }
+  },
+  subjectLeaders: {
+    语文:[{姓名:'梁雨轩',分数:117,班排:1},{姓名:'朱佳鑫',分数:116,班排:2},{姓名:'宋俞洁',分数:115.5,班排:3}],
+    数学:[{姓名:'王艺博',分数:122.5,班排:1},{姓名:'吴浩然',分数:117.5,班排:2},{姓名:'陈星辰',分数:115,班排:3}],
+    英语:[{姓名:'王若溪',分数:129.5,班排:1},{姓名:'武肖',分数:128.5,班排:2},{姓名:'陈泰然',分数:126.5,班排:3}],
+    物理:[{姓名:'张峻鸣',分数:87.5,班排:1},{姓名:'邱子豪',分数:86,班排:2},{姓名:'王艺博',分数:75,班排:3}],
+    化学:[{姓名:'王博琳',分数:89,班排:1},{姓名:'房想',分数:92,班排:2},{姓名:'孙仲',分数:84,班排:3}],
+    生物:[{姓名:'邱子豪',分数:96,班排:1},{姓名:'张铭芮',分数:83,班排:2},{姓名:'陈泰然',分数:90,班排:3}]
+  },
+  riskStudents: [
+    {姓名:'刘一辰',组别:'史莱克',总分:412,班名:56,班变:6,等级:'高风险'},
+    {姓名:'王硕',组别:'晓',总分:399,班名:57,班变:-1,等级:'高风险'},
+    {姓名:'袁胤峰',组别:'史莱克',总分:393,班名:58,班变:4,等级:'高风险'},
+    {姓名:'乔悦欣',组别:'小蓝组',总分:457.5,班名:56,班变:-6,等级:'中风险'},
+    {姓名:'张筱瑜',组别:'小蓝组',总分:485,班名:52,班变:-33,等级:'中风险'}
+  ]
+};
+
+// sort groups
+data.groupsByScore = [...data.groupsByScore].sort((a,b)=>b.avg_score-a.avg_score);
+data.groupsByChange = [...data.groupsByScore].sort((a,b)=>b.avg_bchange-a.avg_bchange);
+
+// ==================== SUBJECT COLORS ====================
+const SUBJ_COLORS = {
+  语文:'#e74c3c', 数学:'#3498db', 英语:'#2ecc71',
+  物理:'#9b59b6', 化学:'#f39c12', 生物:'#1abc9c'
+};
+
+// ==================== RENDER CHARTS ====================
+// Subject Avg Chart
+const subjectNames = Object.keys(data.subjectAvgs);
+const subjectVals = Object.values(data.subjectAvgs);
+new Chart(document.getElementById('subjectAvgChart'), {
+  type: 'bar',
+  data: {
+    labels: subjectNames,
+    datasets: [{
+      data: subjectVals,
+      backgroundColor: subjectNames.map(s=>SUBJ_COLORS[s]+'cc'),
+      borderColor: subjectNames.map(s=>SUBJ_COLORS[s]),
+      borderWidth: 2,
+      borderRadius: 6,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {legend:{display:false},
+      tooltip:{callbacks:{label:c=>`均分：${c.raw}`}}
+    },
+    scales: {
+      x:{grid:{display:false},ticks:{font:{size:12,weight:'bold'}}},
+      y:{min:50,grid:{color:'#f0f0f0'},ticks:{font:{size:11}}}
+    }
+  }
+});
+
+// Subject Rank List
+const rankHtml = Object.entries(data.subjectRanks).map(([sub,info])=>{
+  if(sub==='总分') return '';
+  const r = info.rank;
+  let color = r<=2?'#27ae60':r<=4?'#f39c12':'#e74c3c';
+  let medal = r===1?'🥇':r===2?'🥈':r===3?'🥉':'';
+  return `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+    <span style="display:inline-block;width:8px;height:28px;background:${SUBJ_COLORS[sub]||'#999'};border-radius:4px;flex-shrink:0"></span>
+    <span style="font-weight:700;font-size:14px;flex:1">${sub}</span>
+    <span style="font-size:12px;color:var(--text-muted)">${info.avg}分</span>
+    <span style="font-weight:800;font-size:16px;color:${color}">${medal}第${r}名</span>
+  </div>`;
+}).join('');
+document.getElementById('subjectRankList').innerHTML = rankHtml + `<div style="padding-top:10px;font-size:12px;color:var(--text-muted)">📌 总分年级排名第1名</div>`;
+
+// Milestones
+const milestones = [
+  {icon:'🥇',label:'年级总分第一',value:'#1',desc:'平均527.9分，年级最高',status:'achieved'},
+  {icon:'🏅',label:'英语年级第二',value:'#2',desc:'英语均分113.45',status:'achieved'},
+  {icon:'📖',label:'语文年级第一',value:'#1',desc:'语文均分105.18',status:'achieved'},
+  {icon:'💪',label:'物理均分70+',value:'69.8',desc:'差0.2分达标，接近目标',status:'near'},
+  {icon:'🧪',label:'化学均分70+',value:'68.8',desc:'差1.2分达标，需冲刺',status:'near'},
+  {icon:'🌱',label:'全员班名进步',value:'62%',desc:'37人进步，进步率62%',status:'achieved'}
+];
+document.getElementById('milestoneGrid').innerHTML = milestones.map(m=>`
+  <div class="milestone-card milestone-${m.status==='achieved'?'achieved':m.status==='near'?'near':'pending'}">
+    <div class="milestone-icon">${m.icon}</div>
+    <div class="milestone-label">${m.label}</div>
+    <div class="milestone-value" style="color:${m.status==='achieved'?'#27ae60':m.status==='near'?'#f39c12':'#999'}">${m.value}</div>
+    <div class="milestone-desc">${m.desc}</div>
+    <div class="milestone-status status-${m.status==='achieved'?'achieved':m.status==='near'?'near':'pending'}">${m.status==='achieved'?'✓ 已达成':m.status==='near'?'⚡ 接近目标':'待努力'}</div>
+  </div>
+`).join('');
+
+// Group Score Chart
+const gs = data.groupsByScore;
+new Chart(document.getElementById('groupScoreChart'), {
+  type: 'bar',
+  data: {
+    labels: gs.map(g=>g.name),
+    datasets: [{
+      data: gs.map(g=>g.avg_score),
+      backgroundColor: gs.map((g,i)=>`hsl(${210+i*20},70%,55%)cc`),
+      backgroundColor: ['#e74c3c','#e67e22','#f1c40f','#2ecc71','#1abc9c','#3498db','#9b59b6','#e91e96','#795548'].map(c=>c+'cc'),
+      borderColor: ['#c0392b','#d35400','#d4ac0d','#27ae60','#16a085','#2980b9','#8e44ad','#c21786','#5d4037'],
+      borderWidth: 2,
+      borderRadius: 6,
+    }]
+  },
+  options: {
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`均分：${c.raw}`}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:11}}},
+      y:{min:490,grid:{color:'#f0f0f0'},ticks:{font:{size:11}}}
+    }
+  }
+});
+
+// Group Change Chart
+const gc = data.groupsByChange;
+const changeColors = gc.map(g=>g.avg_bchange>=0?'rgba(39,174,96,0.8)':'rgba(231,76,60,0.8)');
+new Chart(document.getElementById('groupChangeChart'), {
+  type: 'bar',
+  data: {
+    labels: gc.map(g=>g.name),
+    datasets: [{
+      data: gc.map(g=>g.avg_bchange),
+      backgroundColor: changeColors,
+      borderColor: gc.map(g=>g.avg_bchange>=0?'#27ae60':'#e74c3c'),
+      borderWidth: 2,
+      borderRadius: 6,
+    }]
+  },
+  options: {
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`平均班名变化：${c.raw>0?'+':''}${c.raw}名`}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:11}}},
+      y:{grid:{color:'#f0f0f0'},ticks:{font:{size:11}}}
+    }
+  }
+});
+
+// ==================== GROUP RANK BY SCORE ====================
+function riskLevel(g) {
+  if(g.risk_count>=3) return {label:'高风险',cls:'risk-high'};
+  if(g.risk_count>=1) return {label:'中风险',cls:'risk-mid'};
+  return {label:'良好',cls:'risk-low'};
+}
+function renderGroupRank(containerId, groups, keyFn, valueFn) {
+  document.getElementById(containerId).innerHTML = groups.map((g,i)=>{
+    const rank = i+1;
+    const rankCls = rank===1?'rank-1':rank===2?'rank-2':rank===3?'rank-3':'rank-n';
+    const badgeCls = rank===1?'rank-1-badge':rank===2?'rank-2-badge':rank===3?'rank-3-badge':'rank-n-badge';
+    const risk = riskLevel(g);
+    const chg = g.avg_bchange;
+    const chgHtml = chg>0?`<span class="group-change-pos">↑+${chg.toFixed(1)}</span>`:chg<0?`<span class="group-change-neg">↓${chg.toFixed(1)}</span>`:`<span class="group-change-neu">→0</span>`;
+    const barWidth = Math.min(100, ((g.avg_score - 490) / (560-490))*100);
+    return `<div class="group-rank-item ${rankCls}">
+      <div class="rank-badge ${badgeCls}">${rank}</div>
+      <div>
+        <div class="group-name">${g.name}</div>
+        <div style="font-size:11px;color:var(--text-muted)">${g.count}人 · 进${g.up_count}退${g.down_count}</div>
+        <div class="progress-bar-wrap" style="width:120px"><div class="progress-bar" style="width:${barWidth}%;background:${rank<=3?'#f5a623':'#3498db'}"></div></div>
+      </div>
+      <div class="group-score">${g.avg_score.toFixed(1)}</div>
+      ${chgHtml}
+      <span class="group-risk-badge ${risk.cls}">${risk.label}</span>
+    </div>`;
+  }).join('');
+}
+renderGroupRank('groupRankByScore', data.groupsByScore, g=>g.avg_score, g=>g.avg_score.toFixed(1));
+renderGroupRank('groupRankByChange', data.groupsByChange, g=>g.avg_bchange, g=>g.avg_bchange.toFixed(1));
+
+// ==================== PERSONAL RANK ====================
+function renderPersonalTable(tbodyId, arr, isUp) {
+  document.getElementById(tbodyId).innerHTML = arr.map((s,i)=>{
+    const chg = s.班变;
+    const xchg = s.校变;
+    const medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':'';
+    return `<tr>
+      <td class="td-rank">${medal||`#${i+1}`}</td>
+      <td class="td-name">${s.姓名}</td>
+      <td><span class="tag tag-blue">${s.组别}</span></td>
+      <td class="td-score">${s.总分}</td>
+      <td class="${isUp?'td-pos':'td-neg'}">${chg>0?'+':''}${chg}名</td>
+      <td class="${xchg>0?'td-pos':'td-neg'}">${xchg>0?'+':''}${xchg}名</td>
+    </tr>`;
+  }).join('');
+}
+renderPersonalTable('topUpTable', data.personalUp, true);
+renderPersonalTable('topDownTable', data.personalDown, false);
+
+// ==================== SUBJECT CHANGE ====================
+const subjChangeHtml = Object.entries(data.subjectChange).map(([sub, {up, down}])=>{
+  const color = SUBJ_COLORS[sub]||'#666';
+  function renderRows(arr, isUp) {
+    return arr.map((s,i)=>`
+      <div class="change-row" style="background:${i%2===0?'white':'#fafbff'}">
+        <span class="cr-rank">#${i+1}</span>
+        <span class="cr-name">${s.姓名}</span>
+        <span class="cr-before">${s.月考}</span>
+        <span class="cr-arrow" style="color:${isUp?'#27ae60':'#e74c3c'}">${isUp?'→':'→'}</span>
+        <span class="cr-after" style="color:${isUp?'#27ae60':'#e74c3c'}">${s.期末}</span>
+        <span class="${isUp?'cr-diff-pos':'cr-diff-neg'}">${s.变化>0?'+':''}${s.变化}</span>
+      </div>`).join('');
+  }
+  return `
+  <div class="card" style="margin-bottom:16px;overflow:hidden">
+    <div style="background:${color};padding:14px 20px;display:flex;align-items:center;gap:10px">
+      <span style="font-size:18px;font-weight:800;color:white">${sub}</span>
+      <span style="font-size:12px;color:rgba(255,255,255,0.8)">期末 vs 月考对比 · 均分 ${data.subjectRanks[sub]?.avg||'-'}</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr">
+      <div>
+        <div style="padding:10px 16px;background:#e8f8f1;font-size:13px;font-weight:700;color:#27ae60;border-bottom:1px solid var(--border)">⬆️ 进步最大 TOP5</div>
+        ${renderRows(up, true)}
+      </div>
+      <div style="border-left:1px solid var(--border)">
+        <div style="padding:10px 16px;background:#fde8e8;font-size:13px;font-weight:700;color:#e74c3c;border-bottom:1px solid var(--border)">⬇️ 退步最大 TOP5</div>
+        ${renderRows(down, false)}
+      </div>
+    </div>
+  </div>`;
+}).join('');
+document.getElementById('subjectChangeSection').innerHTML = subjChangeHtml;
+
+// ==================== SUBJECT LEADER ====================
+const rankMedals = ['🥇','🥈','🥉'];
+const rankBgColors = ['#fff8e6','#f5f5f5','#fff2ec'];
+const rankBorderColors = ['#f5a623','#aaa','#cd7f32'];
+document.getElementById('subjectLeaderSection').innerHTML = Object.entries(data.subjectLeaders).map(([sub, leaders])=>{
+  const color = SUBJ_COLORS[sub]||'#666';
+  const avg = data.subjectRanks[sub]?.avg||'-';
+  const rank = data.subjectRanks[sub]?.rank||'-';
+  return `<div class="subject-leader-card">
+    <div class="slc-header" style="background:${color}">
+      <div>
+        <div class="slc-subject">${sub}</div>
+        <div class="slc-avg">均分 ${avg} · 年级第${rank}名</div>
+      </div>
+    </div>
+    <div class="slc-body">
+      ${leaders.map((l,i)=>`
+        <div class="slc-row" style="background:${rankBgColors[i]||'white'}">
+          <div class="slc-rank-num" style="background:${rankBorderColors[i]||'#eee'};color:${i<3?'white':'#666'}">${i+1}</div>
+          <div class="slc-name">${rankMedals[i]||''} ${l.姓名}</div>
+          <div class="slc-score" style="color:${color}">${l.分数}</div>
+          <div class="slc-meta">班#${l.班排}</div>
+        </div>`).join('')}
+    </div>
+  </div>`;
+}).join('');
+
+// ==================== RISK PANEL ====================
+document.getElementById('riskCount').textContent = `共 ${data.riskStudents.length} 人`;
+document.getElementById('riskPanel').innerHTML = data.riskStudents.map(s=>{
+  const isHigh = s.等级==='高风险';
+  const chg = s.班变;
+  return `<div class="risk-item ${isHigh?'risk-high-item':'risk-mid-item'}">
+    <span class="risk-badge-lg ${isHigh?'risk-high-badge':'risk-mid-badge'}">${s.等级}</span>
+    <div>
+      <div style="font-weight:700;font-size:15px">${s.姓名}</div>
+      <div style="font-size:12px;color:var(--text-muted)">所在小组：${s.组别} · 班排第${s.班名}名</div>
+    </div>
+    <div class="${isHigh?'risk-high-score':'risk-mid-score'} risk-score">${s.总分}</div>
+    <div style="font-size:12px;color:var(--text-muted)">总分</div>
+    <div class="${chg>0?'td-pos':'td-neg'}" style="font-weight:700">${chg>0?'↑+':'↓'}${Math.abs(chg)}名</div>
+  </div>`;
+}).join('');
+
+// ==================== SUGGESTIONS ====================
+const suggestions = [
+  {
+    priority:'high',
+    title:'🚨 针对高风险学生：建立个性化帮扶档案',
+    body:'刘一辰（412分）、王硕（399分）、袁胤峰（393分）三名同学总分低于430分，已进入高风险区间。建议班主任联合各科任课老师，为每人建立"学情帮扶档案"，制定分科提升目标，每两周跟踪一次，同时加强与家长的沟通。',
+    tags:['高优先级','个性化辅导','家校联动']
+  },
+  {
+    priority:'high',
+    title:'📉 小蓝组整体退步明显：深度诊断小组生态问题',
+    body:'小蓝组6名成员平均班名退步13.5名，且无一人进步，是全班生态最差的小组。建议对组内成员进行学习状态问卷调查，了解退步根因（是否存在学习氛围不佳、组内矛盾、家庭因素等），并考虑调整座位或重组小组搭配。',
+    tags:['小组诊断','中优先级','组织重构']
+  },
+  {
+    priority:'mid',
+    title:'⚡ 物理化学均分未达70分：开展专项提升行动',
+    body:'物理班均69.81分（年级第4）、化学班均68.78分（年级第3），均未破70分。建议物化两科老师加强错题讲解和基础概念复习，针对30分以下学生开展小组补课，并设立"70分俱乐部"激励机制。邱子豪、张峻鸣等物理尖子生可组织带动学习。',
+    tags:['物理提升','化学提升','中优先级']
+  },
+  {
+    priority:'mid',
+    title:'🔄 进退步分化明显：用好进步生的正向示范',
+    body:'王博琳（+45名）、陈星辰（+32名）、李奇浓（+30名）等同学进步幅度极大，应在班会上予以表彰，并组织其分享学习方法，形成正向激励氛围。同时，王若溪（-34名）等退步明显学生需与其谈心，了解其本次退步原因并制定恢复计划。',
+    tags:['表彰激励','正向示范','中优先级']
+  },
+  {
+    priority:'low',
+    title:'🌟 雷霆看海持续领跑：提炼可复制的小组管理经验',
+    body:'雷霆看海小组平均总分551.7分（全班最高），平均进步12.5名（全班最大），风险人数为0，表现全面优秀。建议在班级层面开展"小组管理经验交流"活动，邀请该组组长或成员分享学习协作模式，为其他小组提供借鉴。',
+    tags:['经验推广','低优先级','小组建设']
+  },
+  {
+    priority:'low',
+    title:'📊 建立常态化学情追踪机制',
+    body:'建议每次月考后生成小组生态报告，动态观察各小组的进退步趋势。对连续两次退步的学生启动预警机制，对连续两次进步的学生及时激励。可建立班级"学情公告栏"，每月更新各小组均分和进退步榜单。',
+    tags:['长期机制','数据驱动','低优先级']
+  }
+];
+const sugColors = {high:'var(--danger)',mid:'var(--warning)',low:'var(--accent2)'};
+const sugCls = {high:'sug-priority-high',mid:'sug-priority-mid',low:'sug-priority-low'};
+document.getElementById('suggestionList').innerHTML = suggestions.map((s,i)=>`
+  <div class="suggestion-item">
+    <div class="sug-num ${sugCls[s.priority]}">${i+1}</div>
+    <div class="sug-content">
+      <div class="sug-title">${s.title}</div>
+      <div class="sug-body">${s.body}</div>
+      <div class="sug-tags">${s.tags.map(t=>`<span class="tag ${s.priority==='high'?'tag-red':s.priority==='mid'?'tag-orange':'tag-blue'}">${t}</span>`).join('')}</div>
+    </div>
+  </div>`).join('');
+</script>
+</body>
+</html>

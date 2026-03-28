@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云上3班智能平台 · 项目规划看板</title>
+<style>
+  :root {
+    --primary: #1a2952;
+    --accent: #e85d26;
+    --accent2: #2d9cdb;
+    --success: #27ae60;
+    --warning: #f39c12;
+    --danger: #e74c3c;
+    --purple: #8b5cf6;
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+    --border: #e5e9f0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, #1a2952 0%, #0d1f4a 60%, #1a3a6b 100%);
+    color: white;
+    padding: 52px 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -60px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: rgba(232,93,38,0.10);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -50px; left: 80px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: rgba(45,156,219,0.09);
+  }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .hero-title { font-size: 38px; font-weight: 800; margin-bottom: 8px; }
+  .hero-title span { color: #60a5fa; }
+  .hero-sub { font-size: 15px; color: rgba(255,255,255,0.65); margin-bottom: 28px; }
+  .hero-meta { display: flex; gap: 32px; }
+  .meta-item { text-align: center; }
+  .meta-num { font-size: 28px; font-weight: 800; color: #60a5fa; }
+  .meta-label { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+
+  /* MAIN */
+  .main { max-width: 1280px; margin: 0 auto; padding: 40px 32px 60px; }
+
+  /* SECTION */
+  .section { margin-bottom: 44px; }
+  .section-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+  .section-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  /* CARDS GRID */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 1000px) {
+    .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .grid-3, .grid-4, .grid-2 { grid-template-columns: 1fr; }
+    .hero { padding: 32px 20px; }
+    .main { padding: 24px 16px; }
+  }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.055);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,0.1); }
+
+  /* STAT CARD */
+  .stat-card { text-align: center; }
+  .stat-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin: 0 auto 12px;
+  }
+  .stat-num { font-size: 30px; font-weight: 800; }
+  .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  /* MODULE CARD */
+  .module-card { padding: 24px; }
+  .module-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .module-badge {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .module-title { font-size: 15px; font-weight: 700; }
+  .module-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .feature-list { list-style: none; }
+  .feature-list li {
+    font-size: 13px;
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--border);
+    display: flex; align-items: center; gap: 8px;
+    color: #374151;
+  }
+  .feature-list li:last-child { border-bottom: none; }
+  .feat-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* PHASE TIMELINE */
+  .timeline { display: flex; flex-direction: column; gap: 16px; }
+  .phase-card {
+    background: var(--card);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .phase-header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 24px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .phase-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800; color: white;
+    flex-shrink: 0;
+  }
+  .phase-info { flex: 1; }
+  .phase-name { font-size: 15px; font-weight: 700; }
+  .phase-period { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .phase-status {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .phase-body { padding: 0 24px 20px; }
+  .task-list { list-style: none; }
+  .task-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f3f4f6;
+    font-size: 13px;
+  }
+  .task-item:last-child { border-bottom: none; }
+  .task-check {
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .task-text { color: #374151; }
+  .task-tag {
+    margin-left: auto;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  /* TECH STACK */
+  .tech-row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .tech-row:last-child { border-bottom: none; }
+  .tech-layer {
+    width: 80px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .tech-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--primary);
+    width: 160px;
+    flex-shrink: 0;
+  }
+  .tech-reason { color: #6b7280; flex: 1; font-size: 12px; }
+
+  /* DATA FLOW */
+  .flow-wrap {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 32px 40px;
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+  .flow-row { display: flex; align-items: center; justify-content: center; gap: 0; flex-wrap: wrap; }
+  .flow-box {
+    background: linear-gradient(135deg, #1a2952, #223370);
+    color: white;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    min-width: 110px;
+    text-align: center;
+    margin: 6px;
+  }
+  .flow-box.green { background: linear-gradient(135deg, #059669, #047857); }
+  .flow-box.blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+  .flow-box.orange { background: linear-gradient(135deg, #ea580c, #c2410c); }
+  .flow-box.purple { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+  .flow-sub { font-size: 11px; font-weight: 400; opacity: 0.8; margin-top: 2px; }
+  .flow-arrow {
+    font-size: 22px;
+    color: var(--muted);
+    margin: 0 4px;
+    font-weight: 300;
+  }
+  .flow-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 4px 8px;
+    font-style: italic;
+  }
+
+  /* RISK TABLE */
+  table.risk-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .risk-table th {
+    background: #f8fafc;
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    border-bottom: 2px solid var(--border);
+  }
+  .risk-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .risk-table tr:last-child td { border-bottom: none; }
+  .risk-level {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* QUICK WINS */
+  .quickwin-list { display: flex; flex-direction: column; gap: 12px; }
+  .quickwin-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+  }
+  .qw-icon {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; flex-shrink: 0;
+  }
+  .qw-title { font-size: 14px; font-weight: 700; }
+  .qw-desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .qw-tag {
+    margin-left: auto;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  /* GROUPS */
+  .group-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 700px) { .group-grid { grid-template-columns: repeat(2, 1fr); } }
+  .group-chip {
+    background: linear-gradient(135deg, #1a2952 0%, #223370 100%);
+    color: white;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .group-num {
+    background: rgba(255,255,255,0.15);
+    width: 22px; height: 22px;
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  /* Q&A */
+  .qa-list { display: flex; flex-direction: column; gap: 12px; }
+  .qa-item {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+  }
+  .qa-q { font-size: 14px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .qa-badge {
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .qa-hint { font-size: 12px; color: var(--muted); }
+
+  /* COLORS */
+  .c-blue { background: rgba(45,156,219,0.12); color: #1d6fa0; }
+  .c-orange { background: rgba(232,93,38,0.12); color: #c04d1a; }
+  .c-green { background: rgba(39,174,96,0.12); color: #1a7a47; }
+  .c-yellow { background: rgba(243,156,18,0.12); color: #9a6200; }
+  .c-red { background: rgba(231,76,60,0.12); color: #a33025; }
+  .c-purple { background: rgba(139,92,246,0.12); color: #5b21b6; }
+
+  .dot-blue { background: #2d9cdb; }
+  .dot-orange { background: #e85d26; }
+  .dot-green { background: #27ae60; }
+  .dot-yellow { background: #f39c12; }
+  .dot-purple { background: #8b5cf6; }
+
+  .footer {
+    background: var(--primary);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🌥 Project Plan</div>
+    <div class="hero-title">云上3班<span>智能平台</span> · 初期规划</div>
+    <div class="hero-sub">高一（3）班班级管理数字化转型 · 2026-03-27</div>
+    <div class="hero-meta">
+      <div class="meta-item"><div class="meta-num">49</div><div class="meta-label">在册学生</div></div>
+      <div class="meta-item"><div class="meta-num">9</div><div class="meta-label">学习小组</div></div>
+      <div class="meta-item"><div class="meta-num">4</div><div class="meta-label">功能模块</div></div>
+      <div class="meta-item"><div class="meta-num">4</div><div class="meta-label">开发阶段</div></div>
+      <div class="meta-item"><div class="meta-num">2</div><div class="meta-label">已有原型</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- 一：现状概览 -->
+  <div class="section">
+    <div class="section-title">
+      <div class="section-icon c-blue">📁</div>
+      一、现有数据资产盘点
+    </div>
+    <div class="grid-4">
+      <div class="card stat-card">
+        <div class="stat-icon c-green">📊</div>
+        <div class="stat-num" style="color:#27ae60">2</div>
+        <div class="stat-label">已有 HTML 原型<br>（点将台 + 学情报告）</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-icon c-blue">📑</div>
+        <div class="stat-num" style="color:#2d9cdb">6</div>
+        <div class="stat-label">可用 Excel 数据文件<br>（成绩/积分/座次等）</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-icon c-orange">📝</div>
+        <div class="stat-num" style="color:#e85d26">3</div>
+        <div class="stat-label">Word 规则文档<br>（积分管理细则等）</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-icon c-purple">🏆</div>
+        <div class="stat-num" style="color:#8b5cf6">9</div>
+        <div class="stat-label">学习小组<br>（各有专属组名）</div>
+      </div>
+    </div>
+
+    <!-- 小组名称 -->
+    <div style="margin-top:16px">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:10px;font-weight:700;">📌 9个学习小组</div>
+      <div class="group-grid">
+        <div class="group-chip"><div class="group-num">1</div>昭义组</div>
+        <div class="group-chip"><div class="group-num">2</div>第一主族</div>
+        <div class="group-chip"><div class="group-num">3</div>晓组</div>
+        <div class="group-chip"><div class="group-num">4</div>小蓝组</div>
+        <div class="group-chip"><div class="group-num">5</div>爱问问题组</div>
+        <div class="group-chip"><div class="group-num">6</div>人民当家作组</div>
+        <div class="group-chip"><div class="group-num">7</div>雷霆看海</div>
+        <div class="group-chip"><div class="group-num">8</div>吴彦组</div>
+        <div class="group-chip"><div class="group-num">9</div>史莱克八怪</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 二：功能模块 -->
+  <div class="section">
+    <div class="section-title">
+      <div class="section-icon c-orange">🧩</div>
+      二、四大功能模块
+    </div>
+    <div class="grid-2">
+      <!-- 数据中台 -->
+      <div class="card module-card">
+        <div class="module-header">
+          <div class="module-badge c-blue" style="background:rgba(45,156,219,0.12)">🗄️</div>
+          <div>
+            <div class="module-title">模块一：数据中台（Data Hub）</div>
+            <div class="module-sub">统一数据格式，构建标准化学生数据库</div>
+          </div>
+        </div>
+        <ul class="feature-list">
+          <li><div class="feat-dot dot-blue"></div>学生基础档案（姓名/组别/座位/格言/目标大学）</li>
+          <li><div class="feat-dot dot-blue"></div>成绩历史库（月考×期末 多维成绩矩阵）</li>
+          <li><div class="feat-dot dot-blue"></div>积分明细库（按学生×日期×分项流水）</li>
+          <li><div class="feat-dot dot-blue"></div>小组关系库（组名/成员/小组积分聚合）</li>
+        </ul>
+        <div style="margin-top:12px;padding:10px 12px;background:#f0f8ff;border-radius:8px;font-size:12px;color:#1d6fa0">
+          📌 技术路径：Python pandas 解析 Excel → JSON 文件 → 飞书/Google Sheets 云端同步
+        </div>
+      </div>
+
+      <!-- 教师看板 -->
+      <div class="card module-card">
+        <div class="module-header">
+          <div class="module-badge" style="background:rgba(232,93,38,0.12)">📺</div>
+          <div>
+            <div class="module-title">模块二：教师看板（Dashboard）</div>
+            <div class="module-sub">一屏查看班级全貌，辅助教学决策</div>
+          </div>
+        </div>
+        <ul class="feature-list">
+          <li><div class="feat-dot dot-orange"></div>班级概览（全班动态、积分活跃情况）</li>
+          <li><div class="feat-dot dot-orange"></div>成绩追踪（分布图、排名变化走势）<span style="font-size:11px;color:#27ae60;margin-left:6px">✅ 有原型</span></li>
+          <li><div class="feat-dot dot-orange"></div>积分排行榜（个人 + 小组双榜）</li>
+          <li><div class="feat-dot dot-orange"></div>学情预警（连降/低分标记）</li>
+          <li><div class="feat-dot dot-orange"></div>点将台（随机点名/布阵）<span style="font-size:11px;color:#27ae60;margin-left:6px">✅ 有原型</span></li>
+        </ul>
+        <div style="margin-top:12px;padding:10px 12px;background:#fff8f5;border-radius:8px;font-size:12px;color:#c04d1a">
+          📌 技术路径：在现有 HTML 原型基础上整合升级，纯 HTML + Chart.js 可离线运行
+        </div>
+      </div>
+
+      <!-- 学生端 -->
+      <div class="card module-card">
+        <div class="module-header">
+          <div class="module-badge" style="background:rgba(39,174,96,0.12)">📱</div>
+          <div>
+            <div class="module-title">模块三：学生端（Student View）</div>
+            <div class="module-sub">学生查看个人成长轨迹，促进自主管理</div>
+          </div>
+        </div>
+        <ul class="feature-list">
+          <li><div class="feat-dot dot-green"></div>个人成绩卡（历次成绩+排名折线图）</li>
+          <li><div class="feat-dot dot-green"></div>积分明细（个人积分流水/分项展示）</li>
+          <li><div class="feat-dot dot-green"></div>小组荣耀墙（所在组积分/成员风采）</li>
+          <li><div class="feat-dot dot-green"></div>梦想大学展示（格言+目标院校）</li>
+        </ul>
+        <div style="margin-top:12px;padding:10px 12px;background:#f0fff5;border-radius:8px;font-size:12px;color:#1a7a47">
+          📌 部署方式：微信小程序（学生覆盖率高）+ 腾讯云开发（免费额度够用）
+        </div>
+      </div>
+
+      <!-- 自动化引擎 -->
+      <div class="card module-card">
+        <div class="module-header">
+          <div class="module-badge" style="background:rgba(139,92,246,0.12)">⚙️</div>
+          <div>
+            <div class="module-title">模块四：自动化引擎（Automation）</div>
+            <div class="module-sub">减少手动录入，让数据自动流动</div>
+          </div>
+        </div>
+        <ul class="feature-list">
+          <li><div class="feat-dot dot-purple"></div>积分更新提醒（每周 WorkBuddy 定时任务）</li>
+          <li><div class="feat-dot dot-purple"></div>成绩录入后自动分析（Python 脚本触发）</li>
+          <li><div class="feat-dot dot-purple"></div>周报自动生成（模板+数据填充）</li>
+          <li><div class="feat-dot dot-purple"></div>数据自动备份（每日脚本）</li>
+        </ul>
+        <div style="margin-top:12px;padding:10px 12px;background:#faf5ff;border-radius:8px;font-size:12px;color:#5b21b6">
+          📌 技术路径：WorkBuddy 定时任务（已有集备发送先例）+ Python 脚本
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 三：开发阶段 -->
+  <div class="section">
+    <div class="section-title">
+      <div class="section-icon c-green">🗓️</div>
+      三、四阶段开发路线图
+    </div>
+    <div class="timeline">
+
+      <!-- Phase 1 -->
+      <div class="phase-card">
+        <div class="phase-header" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
+          <div class="phase-num" style="background:#2d9cdb">1</div>
+          <div class="phase-info">
+            <div class="phase-name">📦 数据整合与标准化</div>
+            <div class="phase-period">建议周期：2 周 · 建立统一数据结构</div>
+          </div>
+          <div class="phase-status" style="background:rgba(45,156,219,0.12);color:#1d6fa0">立即可开始</div>
+        </div>
+        <div class="phase-body">
+          <ul class="task-list">
+            <li class="task-item"><div class="task-check"></div><div class="task-text">编写学生名单解析脚本（座次表 → 学生-小组映射）</div><div class="task-tag c-blue">Python</div></li>
+            <li class="task-item"><div class="task-check"></div><div class="task-text">编写成绩解析脚本（月考+期末 → 标准化 JSON）</div><div class="task-tag c-blue">Python</div></li>
+            <li class="task-item"><div class="task-check"></div><div class="task-text">编写积分解析脚本（常态+寒假积分整合）</div><div class="task-tag c-blue">Python</div></li>
+            <li class="task-item"><div class="task-check"></div><div class="task-text">合并为统一 students.json / scores.json / points.json</div><div class="task-tag c-green">交付物</div></li>
+            <li class="task-item"><div class="task-check"></div><div class="task-text">设计数据更新 SOP（每次考试后如何操作）</div><div class="task-tag c-yellow">规范</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="phase-card">
+        <div class="phase-header" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
+          <div class="phase-num" style="background:#e85d26">2</div>
+          <div class="phase-info">
+            <div class="phase-name">🖥️ 教师看板 MVP</div>
+            <div class="phase-period">建议周期：3 周 · 升级整合现有 HTML 工具</div>
+          </div>
+          <div class="phase-status" style="background:rgba(232,93,38,0.12);color:#c04d1a">第二阶段</div>
+        </div>
+        <div class="phase-body">
+          <ul class="task-list">
+            <li class="task-item"><div class="task-check"></div><div class="task-text">设计统一视觉系统（基于现有深蓝+橙红配色规范）</div><div class="task-tag c-orange">设计</div></li>
+            <li class="task-item"><div class="task-check"></div><div class="task-text">开发班级总览页（积分+成绩双维排行）</div><div class="task-tag c-blue">前端</div></li>
+            <li class="task-item"><div class="task-check"></div><div class="task-text">开发学生详情页（点击展开个人完整数据）</div><div class="task-tag c-blue">前端</div></li>
+            <li class="task-item"><div class="task-check"></div><div class="task-text">开发小组对比页（9组积分/成绩横向比较）</div><div class="task-tag c-blue">前端</div></li>
+            <li class="task-item"><div class="task-check"></div><div class="task-text">整合点将台 + 学情报告功能到统一入口</div><div class="task-tag c-green">整合</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="phase-card">
+        <div class="phase-header" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
+          <div class="phase-num" style="background:#27ae60">3</div>
+          <div class="phase-info">
+            <div class="phase-name">☁️ 云端化与自动更新</div>
+            <div class="phase-period">建议周期：4 周 · 数据上云，自动流转</div>
+          </div>
+          <div class="phase-status" style="background:rgba(39,174,96,0.12);color:#1a7a47">第三阶段</div>
+        </div>
+        <div class="phase-body">
+          <ul class="task-list">
+            <li class="task-item"><div class="task-check"></div><div class="task-text">对接飞书多维表格 API（或 Google Sheets API）</div><div class="task-tag c-blue">API</div></li>
+            <li class="task-item"><div class="task-check"></div><div class="task-text">设置 WorkBuddy 定时任务（积分周更、成绩同步）</div><div class="task-tag c-purple">自动化</div></li>
+            <li class="task-item"><div class="task-check"></div><div class="task-text">开发数据推送脚本（Excel → 云端一键同步）</div><div class="task-tag c-blue">Python</div></li>
+            <li class="task-item"><div class="task-check"></div><div class="task-text">部署 Web 服务（本地 / 腾讯云轻量服务器）</div><div class="task-tag c-green">部署</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Phase 4 -->
+      <div class="phase-card">
+        <div class="phase-header" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
+          <div class="phase-num" style="background:#8b5cf6">4</div>
+          <div class="phase-info">
+            <div class="phase-name">📱 微信小程序（学生端）</div>
+            <div class="phase-period">建议周期：4-6 周 · 学生移动端接入</div>
+          </div>
+          <div class="phase-status" style="background:rgba(139,92,246,0.12);color:#5b21b6">第四阶段</div>
+        </div>
+        <div class="phase-body">
+          <ul class="task-list">
+            <li class="task-item"><div class="task-check"></div><div class="task-text">申请微信小程序账号 + 腾讯云开发环境搭建</div><div class="task-tag c-yellow">环境</div></li>
+            <li class="task-item"><div class="task-check"></div><div class="task-text">开发登录功能（学号/姓名绑定微信账号）</div><div class="task-tag c-blue">前端</div></li>
+            <li class="task-item"><div class="task-check"></div><div class="task-text">开发个人成绩页 + 积分明细页</div><div class="task-tag c-blue">前端</div></li>
+            <li class="task-item"><div class="task-check"></div><div class="task-text">开发小组荣耀页</div><div class="task-tag c-blue">前端</div></li>
+            <li class="task-item"><div class="task-check"></div><div class="task-text">权限控制（学生只看自己；教师可看全班）</div><div class="task-tag c-red">安全</div></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 四：技术选型 -->
+  <div class="section">
+    <div class="section-title">
+      <div class="section-icon c-purple">🔧</div>
+      四、技术选型（务实优先）
+    </div>
+    <div class="grid-2">
+      <div class="card" style="padding:24px">
+        <div style="font-size:14px;font-weight:700;margin-bottom:16px;color:var(--primary)">推荐技术栈</div>
+        <div class="tech-row">
+          <div class="tech-layer">数据处理</div>
+          <div class="tech-name">🐍 Python + pandas</div>
+          <div class="tech-reason">已验证可读取所有Excel；开发效率高</div>
+        </div>
+        <div class="tech-row">
+          <div class="tech-layer">数据格式</div>
+          <div class="tech-name">📄 JSON 文件</div>
+          <div class="tech-reason">轻量；前端直接读取；无需后端服务</div>
+        </div>
+        <div class="tech-row">
+          <div class="tech-layer">教师前端</div>
+          <div class="tech-name">🌐 HTML + Chart.js</div>
+          <div class="tech-reason">无需服务器；可离线使用；与现有工具一致</div>
+        </div>
+        <div class="tech-row">
+          <div class="tech-layer">云端存储</div>
+          <div class="tech-name">📊 飞书多维表格</div>
+          <div class="tech-reason">无需额外服务器；API成熟；已有使用习惯</div>
+        </div>
+        <div class="tech-row">
+          <div class="tech-layer">自动化</div>
+          <div class="tech-name">🤖 WorkBuddy 定时</div>
+          <div class="tech-reason">已在本机运行；集备发送已有成功先例</div>
+        </div>
+        <div class="tech-row">
+          <div class="tech-layer">学生端</div>
+          <div class="tech-name">🟢 微信小程序</div>
+          <div class="tech-reason">学生覆盖率高；腾讯云开发免费额度够用</div>
+        </div>
+      </div>
+
+      <!-- 数据流向 -->
+      <div class="card" style="padding:24px">
+        <div style="font-size:14px;font-weight:700;margin-bottom:20px;color:var(--primary)">数据流向示意</div>
+        <div style="display:flex;flex-direction:column;gap:12px;align-items:center">
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+            <div class="flow-box" style="min-width:90px;font-size:12px">📑 Excel<div class="flow-sub">本地文件</div></div>
+            <div class="flow-box" style="min-width:90px;font-size:12px">📝 Word<div class="flow-sub">规则文档</div></div>
+          </div>
+          <div style="font-size:18px;color:var(--muted)">↓ Python pandas 解析</div>
+          <div class="flow-box blue" style="min-width:160px">📦 JSON 数据文件<div class="flow-sub">students / scores / points</div></div>
+          <div style="font-size:18px;color:var(--muted)">↓ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↓</div>
+          <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+            <div class="flow-box orange" style="min-width:120px;font-size:12px">🖥️ 教师看板<div class="flow-sub">HTML 本地运行</div></div>
+            <div class="flow-box green" style="min-width:120px;font-size:12px">☁️ 飞书云端<div class="flow-sub">API 同步</div></div>
+          </div>
+          <div style="font-size:18px;color:var(--muted)">↓ （Phase 4）</div>
+          <div class="flow-box purple" style="min-width:160px">📱 微信小程序<div class="flow-sub">学生端访问</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 五：风险 -->
+  <div class="section">
+    <div class="section-title">
+      <div class="section-icon c-red">⚠️</div>
+      五、关键风险与应对
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="risk-table">
+        <thead>
+          <tr>
+            <th style="width:34%">风险</th>
+            <th style="width:10%">等级</th>
+            <th>应对策略</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Excel 格式不规范，解析困难（合并单元格、多表头）</td>
+            <td><div class="risk-level c-yellow">中</div></td>
+            <td>Phase 1 重点攻关；人工检查 + 脚本容错处理</td>
+          </tr>
+          <tr>
+            <td>学生数据隐私泄露（家庭住址、联系方式等敏感信息）</td>
+            <td><div class="risk-level c-red">高</div></td>
+            <td>微信小程序加登录验证；敏感字段不上云；分权限访问</td>
+          </tr>
+          <tr>
+            <td>外部 API 依赖（飞书/Google）网络不稳定</td>
+            <td><div class="risk-level c-yellow">中</div></td>
+            <td>Phase 1-2 优先用本地 JSON，不强依赖网络连接</td>
+          </tr>
+          <tr>
+            <td>维护成本高（教师日常精力有限）</td>
+            <td><div class="risk-level c-red">高</div></td>
+            <td>优先开发一键更新脚本；减少手动操作步骤；SOP 文档化</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 六：Quick Wins -->
+  <div class="section">
+    <div class="section-title">
+      <div class="section-icon c-green">⚡</div>
+      六、今天就能开始的工作（Quick Wins）
+    </div>
+    <div class="quickwin-list">
+      <div class="quickwin-item">
+        <div class="qw-icon c-green">✅</div>
+        <div>
+          <div class="qw-title">生成统一学生名单 JSON</div>
+          <div class="qw-desc">从座次表+积分表提取49名学生，含姓名、小组、座位，无需任何外部依赖</div>
+        </div>
+        <div class="qw-tag c-green">立即可做</div>
+      </div>
+      <div class="quickwin-item">
+        <div class="qw-icon c-blue">🔄</div>
+        <div>
+          <div class="qw-title">成绩数据标准化</div>
+          <div class="qw-desc">将月考+期末成绩整理为时间序列 JSON，为图表可视化做准备</div>
+        </div>
+        <div class="qw-tag c-blue">立即可做</div>
+      </div>
+      <div class="quickwin-item">
+        <div class="qw-icon c-orange">🔄</div>
+        <div>
+          <div class="qw-title">升级教师看板 HTML</div>
+          <div class="qw-desc">在现有期末报告基础上增加积分排行榜模块，保持统一视觉风格</div>
+        </div>
+        <div class="qw-tag c-orange">Phase 2 起点</div>
+      </div>
+      <div class="quickwin-item">
+        <div class="qw-icon c-purple">🔄</div>
+        <div>
+          <div class="qw-title">整合点将台数据源</div>
+          <div class="qw-desc">让点将台从统一 JSON 读取学生数据，而不是每次手动上传 Excel 文件</div>
+        </div>
+        <div class="qw-tag c-purple">Phase 2 任务</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 七：待确认事项 -->
+  <div class="section">
+    <div class="section-title">
+      <div class="section-icon c-yellow">❓</div>
+      七、待你确认的关键决策
+    </div>
+    <div class="qa-list">
+      <div class="qa-item">
+        <div class="qa-q"><div class="qa-badge">Q1</div>数据存储优先选哪个平台？</div>
+        <div class="qa-hint">飞书多维表格 / Google Sheets / 腾讯云数据库 三选一，影响 Phase 3 技术路径</div>
+      </div>
+      <div class="qa-item" style="border-left-color:#2d9cdb">
+        <div class="qa-q"><div class="qa-badge" style="background:#2d9cdb">Q2</div>微信小程序是否纳入规划？</div>
+        <div class="qa-hint">还是先专注教师端 Web 看板？微信小程序开发周期 4-6 周，需单独申请小程序账号</div>
+      </div>
+      <div class="qa-item" style="border-left-color:#27ae60">
+        <div class="qa-q"><div class="qa-badge" style="background:#27ae60">Q3</div>积分数据更新频率和录入人？</div>
+        <div class="qa-hint">每日 / 每周？谁来录入到 Excel？这决定自动化方案的设计</div>
+      </div>
+      <div class="qa-item" style="border-left-color:#8b5cf6">
+        <div class="qa-q"><div class="qa-badge" style="background:#8b5cf6">Q4</div>学生端排名可见性？</div>
+        <div class="qa-hint">学生是否可以查看其他同学的成绩排名？仅看自己 vs 班级排行榜公开</div>
+      </div>
+      <div class="qa-item" style="border-left-color:#f39c12">
+        <div class="qa-q"><div class="qa-badge" style="background:#f39c12">Q5</div>是否需要家长端？</div>
+        <div class="qa-hint">若需要，建议 Phase 4 同步开发；若不需要，Phase 4 专注学生端</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  📋 云上3班智能平台 · 初期规划看板 · 2026-03-27 · 由 WorkBuddy AI 基于工作空间数据文件自动生成
+</div>
+
+</body>
+</html>

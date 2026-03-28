@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>班级智能点将台 - 布阵模式协作版</title>
+    <!-- 引入 Tailwind CSS 进行快速样式开发 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 SheetJS 用于解析 Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- 引入 Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #f3f4f6;
+        }
+        
+        /* CSGO 动画核心样式 */
+        .scroller-container {
+            position: relative;
+            width: 100%;
+            height: 140px;
+            background: #1f2937;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .scroller-indicator {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: #ef4444;
+            z-index: 10;
+            box-shadow: 0 0 10px #ef4444;
+        }
+
+        .scroller-strip {
+            display: flex;
+            height: 100%;
+            align-items: center;
+            transform: translateX(0); 
+            will-change: transform;
+        }
+
+        .card-item {
+            flex: 0 0 120px;
+            height: 100px;
+            margin: 0 5px;
+            background: linear-gradient(145deg, #374151, #1f2937);
+            border: 2px solid #4b5563;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            overflow: hidden; /* 防止名字过长溢出 */
+            padding: 0 5px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .card-item.highlight {
+            border-color: #fbbf24;
+            background: linear-gradient(145deg, #fbbf24, #d97706);
+            color: #1f2937;
+        }
+
+        /* 结果展示卡片动画 */
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .result-card {
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* 小组选择按钮样式 */
+        .group-select-btn {
+            @apply px-3 py-1 text-sm rounded-full border cursor-pointer transition-all duration-200;
+            @apply border-gray-300 bg-gray-100 text-gray-700 hover:bg-gray-200;
+        }
+        .group-select-btn.selected {
+            @apply border-blue-500 bg-blue-500 text-white hover:bg-blue-600;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-10 px-4">
+
+    <!-- 标题区 -->
+    <header class="text-center mb-8">
+        <h1 class="text-4xl font-bold text-gray-800 mb-2">🎓 班级智能点将台</h1>
+        <p class="text-gray-500">公平 · 公正 · 高效</p>
+    </header>
+
+    <!-- 控制面板 -->
+    <div class="bg-white p-6 rounded-xl shadow-lg w-full max-w-4xl mb-8">
+        <div class="flex flex-col md:flex-row gap-6 justify-between items-end">
+            
+            <!-- 左侧：模式选择与参数 -->
+            <div class="flex-1 space-y-4 w-full">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">选择模式</label>
+                    <div class="flex bg-gray-100 p-1 rounded-lg">
+                        <button onclick="switchMode('pick')" id="btn-mode-pick" class="flex-1 py-2 px-4 rounded-md text-sm font-medium bg-white shadow text-blue-600 transition-all">点将模式</button>
+                        <button onclick="switchMode('deploy')" id="btn-mode-deploy" class="flex-1 py-2 px-4 rounded-md text-sm font-medium text-gray-500 hover:text-gray-700 transition-all">布阵模式</button>
+                    </div>
+                </div>
+
+                <!-- 点将模式参数 -->
+                <div id="params-pick" class="transition-all">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">抽取人数</label>
+                    <input type="number" id="pick-count" value="1" min="1" max="10" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 border p-2">
+                </div>
+
+                <!-- 布阵模式参数 -->
+                <div id="params-deploy" class="hidden transition-all space-y-4">
+                    <!-- 小组选择阶段 UI -->
+                    <div id="deploy-group-selection">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">选择小组 (可多选，或随机)</label>
+                        <div id="group-selection-buttons" class="flex flex-wrap gap-2 mb-3 max-h-40 overflow-y-auto p-2 border rounded-md bg-gray-50">
+                            <!-- 小组按钮将动态插入此处 -->
+                            <span class="text-gray-500 text-sm">请先导入学生名单或使用默认名单</span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <select id="deploy-random-group-count" class="flex-grow border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 border p-2">
+                                <option value="1">随机抽取 1 个小组</option>
+                                <option value="2">随机抽取 2 个小组</option>
+                                <option value="3">随机抽取 3 个小组</option>
+                                <option value="4">随机抽取 4 个小组</option>
+                                <option value="5">随机抽取 5 个小组</option>
+                            </select>
+                            <button onclick="randomlySelectGroupsForDeployment()" class="px-4 py-2 bg-purple-500 text-white rounded-md hover:bg-purple-600 transition-colors">随机抽取</button>
+                        </div>
+                        <button onclick="confirmSelectedGroups()" class="w-full bg-green-500 text-white font-bold py-2 px-4 rounded-md hover:bg-green-600 transition-colors">确认选择小组</button>
+                    </div>
+
+                    <!-- 布阵阶段 UI (初始隐藏) -->
+                    <div id="deploy-pairing" class="hidden">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">已选择小组</label>
+                        <div id="confirmed-groups-display" class="p-2 border rounded-md bg-blue-50 text-blue-800 text-sm mb-2">
+                            <!-- 确认的小组列表 -->
+                        </div>
+                        <p class="text-sm text-gray-500">点击“开始布阵”后，将在这些小组内随机分配成员进行排序。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 中间：数据源控制 -->
+            <div class="flex-1 w-full">
+                <label class="block text-sm font-medium text-gray-700 mb-1">数据来源</label>
+                <div class="flex gap-2">
+                    <button onclick="document.getElementById('file-upload').click()" class="flex items-center justify-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 w-full">
+                        📂 导入 Excel
+                    </button>
+                    <input type="file" id="file-upload" accept=".xlsx, .xls" class="hidden" onchange="handleFileUpload(this)">
+                    <button onclick="resetData()" class="flex items-center justify-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-red-600 bg-white hover:bg-red-50 w-auto" title="重置为默认名单">
+                        ↺
+                    </button>
+                </div>
+                <p id="data-status" class="text-xs text-green-600 mt-2">✅ 当前使用默认名单 (59人)</p>
+            </div>
+
+            <!-- 右侧：启动按钮 -->
+            <div class="w-full md:w-auto">
+                <button onclick="startLottery()" id="main-lottery-btn" class="w-full md:w-40 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transform transition hover:scale-105 active:scale-95">
+                    开始抽签
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 动画区域 (CSGO Style) -->
+    <div class="w-full max-w-4xl mb-8 relative group">
+        <div class="absolute -top-3 left-4 bg-gray-800 text-white text-xs px-2 py-1 rounded z-20">抽奖视窗</div>
+        <div class="scroller-container">
+            <div class="scroller-indicator"></div>
+            <div class="scroller-strip" id="scroller-strip">
+                <div class="w-full h-full flex items-center justify-center text-gray-500">
+                    等待开始...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结果展示区 -->
+    <div id="result-area" class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- 结果卡片将插入此处 -->
+    </div>
+
+    <script>
+        // --- 1. 数据结构与初始化 ---
+        
+        const mottos = [
+            "厚积薄发，志在必得", "拼搏进取，永不言败", "脚踏实地，仰望星空", 
+            "天道酬勤，恒者能胜", "敏而好学，不耻下问", "行胜于言，超越自我",
+            "博学笃行，自强不息", "静水流深，沧笙踏歌", "不负韶华，未来可期"
+        ];
+
+        // 默认学生数据
+        const defaultStudents = [
+            { group: "第一组", name: "贾蕊菡" }, { group: "第一组", name: "李珈慧" }, { group: "第一组", name: "朱佳鑫" }, { group: "第一组", name: "孙欢喜" }, { group: "第一组", name: "邱子豪" }, { group: "第一组", name: "李奇浓" },
+            { group: "第二组", name: "乔悦欣" }, { group: "第二组", name: "王子蔚" }, { group: "第二组", name: "姚雨函" }, { group: "第二组", name: "张筱瑜" }, { group: "第二组", name: "邱滢然" }, { group: "第二组", name: "张艺之" },
+            { group: "第三组", name: "徐可名" }, { group: "第三组", name: "潘一凡" }, { group: "第三组", name: "宋俞洁" }, { group: "第三组", name: "李妍" }, { group: "第三组", name: "邱欣妍" }, { group: "第三组", name: "王若溪" },
+            { group: "第四组", name: "刘子豪" }, { group: "第四组", name: "王硕" }, { group: "第四组", name: "武肖" }, { group: "第四组", name: "朱雨彤" }, { group: "第四组", name: "王梓萱" }, { group: "第四组", name: "吴浩然" },
+            { group: "第五组", name: "尹天时" }, { group: "第五组", name: "陈星辰" }, { group: "第五组", name: "王继彬" }, { group: "第五组", name: "董家宇" }, { group: "第五组", name: "梁雨轩" }, { group: "第五组", name: "张峻鸣" },
+            { group: "第六组", name: "李欣慧" }, { group: "第六组", name: "张铭芮" }, { group: "第六组", name: "张国豪" }, { group: "第六组", name: "沙子钰" }, { group: "第六组", name: "陈泰然" }, { group: "第六组", name: "赵伟" },
+            { group: "第七组", name: "顾灿" }, { group: "第七组", name: "闫玥玥" }, { group: "第七组", name: "王艺博" }, { group: "第七组", name: "骆宇航" }, { group: "第七组", name: "孙嘉浩" }, { group: "第七组", name: "吴雷" },
+            { group: "第八组", name: "徐凡凡" }, { group: "第八组", name: "张可欣" }, { group: "第八组", name: "王博琳" }, { group: "第八组", name: "房想" }, { group: "第八组", name: "单凯文" }, { group: "第八组", name: "姚俊屹" }, { group: "第八组", name: "孙仲" }, { group: "第八组", name: "赵展鹏" },
+            { group: "第九组", name: "王俊杰" }, { group: "第九组", name: "李函霖" }, { group: "第九组", name: "袁胤峰" }, { group: "第九组", name: "孟虎" }, { group: "第九组", name: "戴宇腾" }, { group: "第九组", name: "刘子航" }, { group: "第九组", name: "刘一辰" }, { group: "第九组", name: "鲁峻旺" }
+        ];
+
+        let currentStudents = [...defaultStudents];
+        let currentMode = 'pick'; // 'pick' or 'deploy'
+        let deploymentStep = 'selectGroups'; // 'selectGroups' or 'confirmGroups'
+        let isAnimating = false;
+
+        let allAvailableGroups = []; // 所有可用的小组名称
+        let selectedGroupsForDeployment = []; // 布阵模式下已选择的小组
+
+        // 初始化时更新所有可用小组
+        function updateAllAvailableGroups() {
+            allAvailableGroups = [...new Set(currentStudents.map(s => s.group))].sort();
+            renderGroupSelectionButtons();
+        }
+
+        // --- 2. 交互逻辑 ---
+
+        function switchMode(mode) {
+            if(isAnimating) return;
+            currentMode = mode;
+            
+            // 样式切换
+            document.getElementById('btn-mode-pick').className = mode === 'pick' 
+                ? "flex-1 py-2 px-4 rounded-md text-sm font-medium bg-white shadow text-blue-600 transition-all"
+                : "flex-1 py-2 px-4 rounded-md text-sm font-medium text-gray-500 hover:text-gray-700 transition-all";
+            
+            document.getElementById('btn-mode-deploy').className = mode === 'deploy'
+                ? "flex-1 py-2 px-4 rounded-md text-sm font-medium bg-white shadow text-blue-600 transition-all"
+                : "flex-1 py-2 px-4 rounded-md text-sm font-medium text-gray-500 hover:text-gray-700 transition-all";
+
+            // 参数区域切换
+            document.getElementById('params-pick').classList.add('hidden');
+            document.getElementById('params-deploy').classList.add('hidden');
+
+            if (mode === 'pick') {
+                document.getElementById('params-pick').classList.remove('hidden');
+                document.getElementById('main-lottery-btn').textContent = "开始抽签";
+            } else if (mode === 'deploy') {
+                document.getElementById('params-deploy').classList.remove('hidden');
+                // 切换到布阵模式时，重置布阵步骤到小组选择阶段
+                deploymentStep = 'selectGroups';
+                document.getElementById('deploy-group-selection').classList.remove('hidden');
+                document.getElementById('deploy-pairing').classList.add('hidden');
+                document.getElementById('main-lottery-btn').textContent = "请先确认小组";
+                document.getElementById('main-lottery-btn').disabled = true; // 禁用主按钮直到小组确认
+                selectedGroupsForDeployment = []; // 清空已选择小组
+                renderGroupSelectionButtons(); // 重新渲染小组选择按钮状态
+                updateConfirmedGroupsDisplay(); // 清空已确认小组显示
+            }
+        }
+
+        function resetData() {
+            currentStudents = [...defaultStudents];
+            document.getElementById('data-status').innerHTML = `✅ 已重置为默认名单 (${currentStudents.length}人)`;
+            document.getElementById('data-status').className = "text-xs text-green-600 mt-2";
+            updateAllAvailableGroups(); // 更新可用小组列表
+            switchMode(currentMode); // 刷新UI状态
+        }
+
+        // --- 3. Excel 导入逻辑 (与之前修复版相同) ---
+        
+        function handleFileUpload(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, {type: 'array'});
+                    const firstSheetName = workbook.SheetNames[0];
+                    const worksheet = workbook.Sheets[firstSheetName];
+                    
+                    const jsonData = XLSX.utils.sheet_to_json(worksheet, {header: 1});
+                    
+                    if (!jsonData || jsonData.length === 0) {
+                        alert("Excel 文件为空！");
+                        return;
+                    }
+
+                    let groupColIndex = -1;
+                    let nameColIndex = -1;
+                    let dataStartIndex = 0;
+
+                    for(let i = 0; i < Math.min(jsonData.length, 10); i++) {
+                        const row = jsonData[i];
+                        if (!row) continue;
+                        
+                        row.forEach((cell, idx) => {
+                            if (typeof cell === 'string') {
+                                const txt = cell.trim();
+                                if (/组|班|部|队|group|team/i.test(txt)) groupColIndex = idx;
+                                if (/名|姓|name|student/i.test(txt)) nameColIndex = idx;
+                            }
+                        });
+
+                        if (groupColIndex !== -1 && nameColIndex !== -1) {
+                            dataStartIndex = i + 1;
+                            break;
+                        }
+                    }
+
+                    if (groupColIndex === -1) groupColIndex = 0;
+                    if (nameColIndex === -1) nameColIndex = 1;
+
+                    const newStudents = [];
+                    let lastGroup = "未分组";
+
+                    for(let i = dataStartIndex; i < jsonData.length; i++) {
+                        const row = jsonData[i];
+                        if(!row || row.length === 0) continue;
+
+                        let rawGroup = row[groupColIndex];
+                        let rawName = row[nameColIndex];
+
+                        if (rawGroup !== undefined && rawGroup !== null && String(rawGroup).trim() !== "") {
+                            lastGroup = String(rawGroup).trim();
+                        }
+                        
+                        if (rawName !== undefined && rawName !== null && String(rawName).trim() !== "") {
+                            let nameStr = String(rawName).trim();
+                            if (/姓名|Name/.test(nameStr)) continue;
+
+                            newStudents.push({
+                                group: lastGroup,
+                                name: nameStr
+                            });
+                        }
+                    }
+
+                    if (newStudents.length > 0) {
+                        currentStudents = newStudents;
+                        document.getElementById('data-status').innerHTML = `📂 已导入 Excel 名单 (${newStudents.length}人)`;
+                        document.getElementById('data-status').className = "text-xs text-blue-600 mt-2";
+                        input.value = ''; 
+                        updateAllAvailableGroups(); // 导入新数据后更新可用小组列表
+                        switchMode(currentMode); // 刷新UI状态
+                    } else {
+                        alert("未识别到有效学生数据，请检查 Excel 格式。\n建议格式：A列为组别，B列为姓名。");
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert("文件解析出错，请确保文件未损坏且格式正确。");
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        // --- 4. 核心抽奖逻辑 ---
+
+        function startLottery() {
+            if (isAnimating) return;
+            if (currentStudents.length === 0) {
+                alert("没有学生数据！");
+                return;
+            }
+
+            document.getElementById('result-area').innerHTML = '';
+
+            if (currentMode === 'pick') {
+                runPickMode();
+            } else if (currentMode === 'deploy') {
+                if (deploymentStep === 'selectGroups') {
+                    alert("请先选择并确认小组！");
+                    return;
+                }
+                runDeploymentMode();
+            }
+        }
+
+        function getRandomMotto() {
+            return mottos[Math.floor(Math.random() * mottos.length)];
+        }
+
+        function shuffle(array) {
+            let currentIndex = array.length,  randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        // 模式一：点将模式
+        function runPickMode() {
+            const count = parseInt(document.getElementById('pick-count').value) || 1;
+            const pool = shuffle([...currentStudents]);
+            const selected = pool.slice(0, count);
+            
+            let winnerText = selected.length === 1 ? selected[0].name : `选中 ${selected.length} 人`;
+            
+            runCSGOAnimation(winnerText, () => {
+                displayPickResults(selected);
+            });
+        }
+
+        // 模式二：布阵模式
+        function renderGroupSelectionButtons() {
+            const container = document.getElementById('group-selection-buttons');
+            container.innerHTML = ''; // 清空现有按钮
+
+            if (allAvailableGroups.length === 0) {
+                container.innerHTML = '<span class="text-gray-500 text-sm">暂无小组数据</span>';
+                return;
+            }
+
+            allAvailableGroups.forEach(groupName => {
+                const btn = document.createElement('button');
+                btn.textContent = groupName;
+                btn.className = 'group-select-btn';
+                if (selectedGroupsForDeployment.includes(groupName)) {
+                    btn.classList.add('selected');
+                }
+                btn.onclick = () => toggleGroupSelection(groupName);
+                container.appendChild(btn);
+            });
+        }
+
+        function toggleGroupSelection(groupName) {
+            const index = selectedGroupsForDeployment.indexOf(groupName);
+            if (index > -1) {
+                selectedGroupsForDeployment.splice(index, 1); // 移除
+            } else {
+                selectedGroupsForDeployment.push(groupName); // 添加
+            }
+            renderGroupSelectionButtons(); // 刷新按钮状态
+        }
+
+        function randomlySelectGroupsForDeployment() {
+            if (allAvailableGroups.length === 0) {
+                alert("没有可用的小组数据！");
+                return;
+            }
+            const count = parseInt(document.getElementById('deploy-random-group-count').value);
+            if (count > allAvailableGroups.length) {
+                alert(`只有 ${allAvailableGroups.length} 个小组，无法随机抽取 ${count} 个。`);
+                return;
+            }
+
+            // 随机抽取小组
+            const shuffledGroups = shuffle([...allAvailableGroups]);
+            selectedGroupsForDeployment = shuffledGroups.slice(0, count);
+            
+            // 动画展示
+            runCSGOAnimation("小组已选定", () => {
+                renderGroupSelectionButtons(); // 刷新按钮状态
+                // 自动确认小组
+                confirmSelectedGroups();
+            });
+        }
+
+        function confirmSelectedGroups() {
+            if (selectedGroupsForDeployment.length === 0) {
+                alert("请至少选择一个小组！");
+                return;
+            }
+
+            deploymentStep = 'confirmGroups';
+            document.getElementById('deploy-group-selection').classList.add('hidden');
+            document.getElementById('deploy-pairing').classList.remove('hidden');
+            document.getElementById('main-lottery-btn').textContent = "开始布阵";
+            document.getElementById('main-lottery-btn').disabled = false; // 启用主按钮
+            updateConfirmedGroupsDisplay();
+        }
+
+        function updateConfirmedGroupsDisplay() {
+            const displayDiv = document.getElementById('confirmed-groups-display');
+            if (selectedGroupsForDeployment.length > 0) {
+                displayDiv.innerHTML = `已确认小组：<span class="font-bold">${selectedGroupsForDeployment.join('，')}</span>`;
+            } else {
+                displayDiv.innerHTML = '暂未选择小组。';
+            }
+        }
+
+        function runDeploymentMode() {
+            // 动画展示：显示“正在布阵...”
+            runCSGOAnimation("布阵完成", () => {
+                displayDeploymentResults(selectedGroupsForDeployment);
+            });
+        }
+
+
+        // --- 5. 动画实现 (与之前相同) ---
+
+        function runCSGOAnimation(targetText, callback) {
+            isAnimating = true;
+            const strip = document.getElementById('scroller-strip');
+            strip.innerHTML = '';
+            strip.style.transition = 'none';
+            strip.style.transform = 'translateX(0px)';
+
+            const cardWidth = 130;
+            const dummyCountBefore = 25;
+            const dummyCountAfter = 5;
+            
+            // 生成随机名字/组名用于填充动画
+            const animationPool = currentMode === 'pick' ? currentStudents.map(s => s.name) : allAvailableGroups;
+            if (animationPool.length === 0) animationPool = ["加载中...", "请稍候..."]; // 兜底
+
+            const dummyItems = Array(dummyCountBefore + dummyCountAfter).fill(0).map(() => {
+                return animationPool[Math.floor(Math.random() * animationPool.length)];
+            });
+
+            let html = '';
+            dummyItems.slice(0, dummyCountBefore).forEach(item => {
+                html += `<div class="card-item">${item}</div>`;
+            });
+            
+            html += `<div class="card-item highlight text-xl">${targetText}</div>`;
+
+            dummyItems.slice(dummyCountBefore).forEach(item => {
+                html += `<div class="card-item">${item}</div>`;
+            });
+
+            strip.innerHTML = html;
+
+            const containerWidth = document.querySelector('.scroller-container').offsetWidth;
+            const targetOffset = (dummyCountBefore * cardWidth) + (cardWidth / 2);
+            const scrollDistance = targetOffset - (containerWidth / 2);
+
+            strip.offsetHeight; // 强制重绘
+
+            setTimeout(() => {
+                strip.style.transition = 'transform 4s cubic-bezier(0.15, 0.85, 0.35, 1.0)';
+                strip.style.transform = `translateX(-${scrollDistance}px)`;
+            }, 50);
+
+            setTimeout(() => {
+                isAnimating = false;
+                callback();
+            }, 4100);
+        }
+
+        // --- 6. 结果渲染 ---
+
+        function displayPickResults(students) {
+            const container = document.getElementById('result-area');
+            students.forEach((s, index) => {
+                const div = document.createElement('div');
+                div.className = "result-card bg-white rounded-lg shadow-md p-4 border-l-4 border-blue-500 flex flex-col justify-between";
+                div.style.animationDelay = `${index * 0.1}s`;
+                div.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-bold text-blue-500 bg-blue-100 px-2 py-1 rounded">${s.group}</span>
+                        <span class="text-3xl text-gray-200">#${index + 1}</span>
+                    </div>
+                    <div class="text-center my-2">
+                        <h3 class="text-2xl font-bold text-gray-800">${s.name}</h3>
+                    </div>
+                    <div class="mt-2 pt-2 border-t border-gray-100 text-center">
+                        <p class="text-sm text-gray-500 italic">"${getRandomMotto()}"</p>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function displayDeploymentResults(groups) {
+            const container = document.getElementById('result-area');
+            
+            groups.forEach((groupName, gIndex) => {
+                // 获取该组所有学生，并打乱顺序
+                let members = currentStudents.filter(s => s.group === groupName);
+                members = shuffle(members); // 组内成员打乱
+
+                // 生成协作列表
+                let memberListHtml = '';
+                members.forEach((member, index) => {
+                    memberListHtml += `
+                        <div class="flex items-center bg-gray-50 p-2 rounded mb-1">
+                            <span class="font-bold text-blue-600 mr-2">${index + 1}.</span>
+                            <span class="text-gray-700">${member.name}</span>
+                        </div>
+                    `;
+                });
+
+                // 处理落单（如果需要）
+                // 在协作模式下，通常不需要特别处理落单，因为只是排序。
+                // 但如果需要提示，可以这样：
+                // if(members.length % 2 !== 0) {
+                //     memberListHtml += `
+                //         <div class="flex justify-center items-center bg-yellow-50 p-2 rounded mt-2 border border-yellow-200">
+                //             <span class="font-bold text-yellow-700">（本组有奇数成员）</span>
+                //         </div>
+                //     `;
+                // }
+
+                const div = document.createElement('div');
+                div.className = "result-card bg-white rounded-lg shadow-md overflow-hidden";
+                div.style.animationDelay = `${gIndex * 0.2}s`;
+                div.innerHTML = `
+                    <div class="bg-indigo-600 px-4 py-2">
+                        <h3 class="text-white font-bold text-lg">${groupName} 协作名单</h3>
+                    </div>
+                    <div class="p-4">
+                        ${memberListHtml}
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', () => {
+            updateAllAvailableGroups(); // 初始化可用小组列表和按钮
+            switchMode('pick'); // 默认进入点将模式
+        });
+    </script>
+</body>
+</html>
